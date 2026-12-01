@@ -25,6 +25,33 @@ export type BitacoraEntry = {
 
 export const bitacoraEntries: BitacoraEntry[] = [
 	{
+		slug: "contacto",
+		category: "Notas de clase",
+		title: "Contacto",
+		intro: "En un grupo reducido, tuvimos la oportunidad de explorar lo continuo: cómo bailar tango de manera que los movimientos se entrelacen, evitando frenos o aceleraciones abruptas.",
+		content: [
+			{ type: "paragraph", text: "Lo continuo es lo que siempre encuentra un espacio para estar, lo que integra dos voluntades abrazadas para dar camino a un desplazamiento, a una quietud, a un juego multidireccional dentro de la pareja y a un desplazamiento unísono de las parejas en el sentido de la pista." },
+			{ type: "paragraph", text: "Arrancamos por traer el cuerpo con la observación de todo su peso sobre las plantas de los pies, ablandando cada parte de la pisada, y desde allí generar esas pequeñas micropulsiones que habilitan o comandan el inicio de un movimiento partiendo de los pies. ¿Cómo es mover todo el peso de mi cuerpo desde el contacto con el suelo? Un contacto vivo, cambiante, que presiona en un punto y recibe en otro. Esta exploración fue aflojando tensiones musculares en hombros, caderas y columna vertebral, y se dejó caer aún más peso cuando la respiración acompañó cada pulsión de movimiento." },
+			{ type: "paragraph", text: "Acariciar, empujar, rolar, atornillar el suelo con todo el peso del cuerpo. Intentalo mientras leés, siempre es una invitación a que lo pruebes, donde sea que estés. Es una manera de asimilar este escrito." },
+			{ type: "heading", text: "El encuentro" },
+			{ type: "paragraph", text: "Una vez explorada la relación cuerpo-suelo, comenzamos la danza de tango: dos cuerpos-suelo abrazados que unen sus voluntades en favor de la danza. Se despliegan desplazamientos principalmente en una lógica de caminata y aperturas, rectilíneos, para observar desde la lentitud cómo se transforma la experiencia individual por la presencia de otrx. Notamos cómo se altera el sistema psicomotor, aparecen tensiones que antes no estaban: un estado de alteración mental que exige definir qué hacer, cómo debería seguir, el deber de “marcar”, el “error”, el “no saber”, la identificación con uno u otro rol y muchos más." },
+			{ type: "paragraph", text: "Todas estas alteraciones representan un gran desafío para la improvisación, en la que buscamos acoplarnos desde la comodidad, en la respiración tranquila, en la confianza de que un cuerpo-suelo ya es danza, de que un cuerpo-suelo, por relajación, tiene algo para contar. Desde esta perspectiva, lo que trabajamos fue tomarnos el tiempo para volver, para quedarme cerquita de esa primera esencia individual, recuperando los diferentes contactos con el suelo." },
+			{ type: "heading", text: "Contención" },
+			{ type: "paragraph", text: "¿Abrumador o vivificante? Podemos elegir si entrenamos la danza desde la improvisación. Desde mi perspectiva, el cuerpo, la técnica y la mente pueden integrarse al servicio de lo creativo, de lo que está para descubrirse, de aquello vivificante. Esto implica ablandar lo que sé, lo que soy, lo que creo que debería pasar, y utilizarlo a favor, aprovecharlo para ofrecerme con mayor comodidad y sinceridad frente a otro cuerpito explorador. Creo que es esta la actitud más sublime: explorar con curiosidad, dejando pasar las certezas y abriendo más bien la escucha. De otra manera, la experiencia podría resultar sobreestimuladora en la rigidez del pensamiento, saturar los sentidos y, por ende, bloquear el disfrute de la danza." },
+			{ type: "paragraph", text: "¿Pero cómo hacerlo? Nuestra propuesta consiste en que estos cuerpos-suelo tienen a disposición tocar y ser tocados, libres de intención, más bien tocar para escuchar. Fijate en las manos sobre las espaldas del abrazo cerrado, las manos que se entrelazan en el abrazo abierto, los brazos que se entrecruzan, los torsos que se acercan y se alejan, las piernas que, si bien muchas veces no se tocan físicamente, sí dejan una huella en nuestra percepción que me permite mapear mi cuerpo-suelo en relación con el otro cuerpo-suelo." },
+			{ type: "paragraph", text: "Esta infinidad de contactos son, para nosotros, el potencial de la percepción, que en la dinámica del baile nos muestra el camino para crear juntos. Escuchar tocando, tocar sin intención de tocar, más bien con la disponibilidad de percibir: creo que es el camino para un entrenamiento de lo genuinamente vivo en la danza. Un contacto que contiene, que acompaña y que, en la escucha, habilita la expresión cómoda del cuerpo-suelo que está frente a mí y que también me recibe." },
+			{ type: "signature", text: "*Atto 2026*" },
+		],
+		media: [
+			{
+				type: "image",
+				src: "/bitacora/29112026-dinzel.jpeg",
+				alt: "Grupo de participantes y docentes reunidos en Estudio Dinzel.",
+				caption: "Clase grupal Me Di Te Tango (Mecánicas, Dinámicas y Técnicas para disfrutar tu tango), en el @estudiodinzel.arg. Docentes @AdrianaBa y @Atto_numpaque. 28/11/2026",
+			},
+		],
+	},
+	{
 		slug: "tomarse-el-tiempo",
 		category: "Notas de clase",
 		title: "Tomarse el tiempo",

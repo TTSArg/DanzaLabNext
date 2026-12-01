@@ -22,19 +22,28 @@ export default function BitacoraComments({ slug }: { slug: string }) {
 		let isActive = true;
 
 		async function loadComments() {
-			const { data, error } = await supabase
-				.from("bitacora_comments")
-				.select("id, name, body, created_at")
-				.eq("slug", slug)
-				.order("created_at", { ascending: false });
+			try {
+				const { data, error } = await supabase
+					.from("bitacora_comments")
+					.select("id, name, body, created_at")
+					.eq("slug", slug)
+					.order("created_at", { ascending: false });
 
-			if (!isActive) return;
-			if (error) {
-				console.error("Bitacora comment loading error:", error);
-			} else {
-				setComments(data ?? []);
+				if (!isActive) return;
+				if (error) {
+					console.error("Bitacora comment loading error:", error);
+					setMessage("No se pudieron cargar los comentarios.");
+				} else {
+					setComments(data ?? []);
+				}
+			} catch (error) {
+				if (isActive) {
+					console.error("Bitacora comment loading error:", error);
+					setMessage("No se pudieron cargar los comentarios.");
+				}
+			} finally {
+				if (isActive) setIsLoading(false);
 			}
-			setIsLoading(false);
 		}
 
 		void loadComments();
@@ -55,22 +64,28 @@ export default function BitacoraComments({ slug }: { slug: string }) {
 
 		setIsSubmitting(true);
 		setMessage("");
-		const { data, error } = await supabase
-			.from("bitacora_comments")
-			.insert({ slug, name: cleanName, body: cleanBody })
-			.select("id, name, body, created_at")
-			.single();
+		try {
+			const { data, error } = await supabase
+				.from("bitacora_comments")
+				.insert({ slug, name: cleanName, body: cleanBody })
+				.select("id, name, body, created_at")
+				.single();
 
-		if (error) {
+			if (error) {
+				console.error("Bitacora comment submission error:", error);
+				setMessage("No se pudo publicar el comentario. Intenta de nuevo más tarde.");
+			} else {
+				setComments((current) => [data, ...current]);
+				setName("");
+				setBody("");
+				setMessage("Tu comentario se publicó correctamente.");
+			}
+		} catch (error) {
 			console.error("Bitacora comment submission error:", error);
 			setMessage("No se pudo publicar el comentario. Intenta de nuevo más tarde.");
-		} else {
-			setComments((current) => [data, ...current]);
-			setName("");
-			setBody("");
-			setMessage("Tu comentario se publicó correctamente.");
+		} finally {
+			setIsSubmitting(false);
 		}
-		setIsSubmitting(false);
 	}
 
 	return (

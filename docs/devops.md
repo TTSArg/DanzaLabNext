@@ -32,6 +32,15 @@ npm run lint
 npm run build
 ```
 
+## Migraciones de Supabase
+
+Antes de usar comentarios o publicaciones en Bitácora, aplicar las migraciones de
+`supabase/migrations/` en el proyecto remoto. Desde la CLI de Supabase:
+
+```bash
+npx supabase db push
+```
+
 ## Docker
 
 ```bash
