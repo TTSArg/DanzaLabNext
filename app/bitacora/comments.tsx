@@ -27,6 +27,7 @@ export default function BitacoraComments({ slug }: { slug: string }) {
 					.from("bitacora_comments")
 					.select("id, name, body, created_at")
 					.eq("slug", slug)
+					.eq("status", "approved")
 					.order("created_at", { ascending: false });
 
 				if (!isActive) return;
@@ -65,20 +66,17 @@ export default function BitacoraComments({ slug }: { slug: string }) {
 		setIsSubmitting(true);
 		setMessage("");
 		try {
-			const { data, error } = await supabase
+			const { error } = await supabase
 				.from("bitacora_comments")
-				.insert({ slug, name: cleanName, body: cleanBody })
-				.select("id, name, body, created_at")
-				.single();
+				.insert({ slug, name: cleanName, body: cleanBody });
 
 			if (error) {
 				console.error("Bitacora comment submission error:", error);
 				setMessage("No se pudo publicar el comentario. Intenta de nuevo más tarde.");
 			} else {
-				setComments((current) => [data, ...current]);
 				setName("");
 				setBody("");
-				setMessage("Tu comentario se publicó correctamente.");
+				setMessage("Tu comentario quedó pendiente de aprobación. Gracias por participar.");
 			}
 		} catch (error) {
 			console.error("Bitacora comment submission error:", error);

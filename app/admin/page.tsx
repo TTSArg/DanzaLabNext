@@ -4,7 +4,9 @@ import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import type { Session } from "@supabase/supabase-js";
 import { supabase } from "@/lib/supabase";
+import BitacoraCommentManager from "./bitacora-comment-manager";
 import BitacoraPostManager from "./bitacora-post-manager";
+import ImagenGalleryManager from "./imagen-gallery-manager";
 
 type Profile = {
   role: "admin" | "cliente" | string;
@@ -432,6 +434,11 @@ export default function AdminPage() {
 
         <div className="admin-panel admin-bitacora-panel">
           <BitacoraPostManager />
+          <BitacoraCommentManager />
+        </div>
+
+        <div className="admin-panel admin-bitacora-panel">
+          <ImagenGalleryManager />
         </div>
 
         <div className="admin-grid">

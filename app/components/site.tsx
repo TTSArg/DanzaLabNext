@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-const links = [["Laboratorios", "/laboratorios"], ["Composición Escénica", "/composicion-escenica"], ["App Ensaya", "/ensaya"], ["Bitácora", "/bitacora"], ["Novedades", "/novedades"]];
+const links = [["Laboratorios", "/laboratorios"], ["Composición Escénica", "/composicion-escenica"], ["App Ensaya", "/ensaya"], ["Bitácora", "/bitacora"], ["Novedades", "/novedades"], ["Imagen", "/imagen"]];
 
 export function WhatsAppIcon({ className = "whatsapp-icon" }: { className?: string }) {
   return (
@@ -12,7 +12,7 @@ export function WhatsAppIcon({ className = "whatsapp-icon" }: { className?: stri
 }
 
 export function SiteNav() {
-  return <nav className="site-nav"><div className="nav-top"><Link className="logo" href="/">Danza<span>Lab</span></Link></div><ul className="nav-tabs">{links.map(([label, href]) => <li key={href}><Link href={href}>{label}</Link></li>)}</ul></nav>;
+  return <nav className="site-nav"><div className="nav-top"><Link className="logo" href="/">Danza<span>Lab</span></Link></div><ul className="nav-tabs">{links.map(([label, href]) => <li key={href}><Link className={href === "/ensaya" ? "nav-tab--ensaya" : undefined} href={href}>{label}</Link></li>)}</ul></nav>;
 }
 
 export function WhatsAppFloat() {
