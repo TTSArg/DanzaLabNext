@@ -25,6 +25,32 @@ export type BitacoraEntry = {
 
 export const bitacoraEntries: BitacoraEntry[] = [
 	{
+		slug: "lo-que-encontraras-en-danza-lab",
+		category: "Reflexión",
+		title: "Lo que encontrarás en Danza Lab",
+		intro: "Si te sentís interesadx por la propuesta, es probable que un instinto buscador, por el simple hecho de la curiosidad, te esté impulsando a investigar los bordes entre lo que conocés y lo que no.",
+		content: [
+			{ type: "paragraph", text: "A lo largo de este sitio vas a encontrar imágenes, videos, textos y propuestas que podés recorrer sigilosamente. Cada contenido será observado según tus maneras singulares de enlazar mente y cuerpo. Es un primer acercamiento a esta comunidad de buscadores, investigadores y danzantes que abrimos espacio para recibirte con todo lo que traés." },
+			{ type: "paragraph", text: "A través de Danza Lab exploramos el tango desde una inquietud principalmente introspectiva. Invitamos a tomarse el tiempo para ver qué hay más allá de aprender a bailar: cómo expresar lo que desconocemos de nosotrxs pero intuimos; lo que conocemos y nos pide ser experienciado de otras formas; lo que quisiéramos compartir; lo que quisiéramos contrastar con otrxs. Para quienes dan un paso más hacia la expresión escénica, exploramos las posibilidades de creación artística para la escena, para la imagen y para lo audiovisual." },
+			{ type: "heading", text: "Presencia" },
+			{ type: "paragraph", text: "Nos gusta hablar, por ejemplo, de sentipensamientos, como una manera de nombrar la necesidad de integrar. Para nosotrxs, el cuerpo físico en movimiento danza con dimensiones de lo mental, lo emocional, lo sensorial, entre otras. Entrenar la escucha de esa danza, de esa multiplicidad en movimiento, es quizás el entrenamiento más arduo. El segundo es comunicar: desde cualquiera de estas capas, distinguidas por la observación y apropiándonos de esa multiplicidad, podemos establecer diálogos creativos con otros cuerpos. Esa es la propuesta de Danza Lab." },
+			{ type: "paragraph", text: "Te invitamos a explorar cómo sería ir soltando la intención de encontrar respuestas y abrirte, en cambio, a la pregunta, a la posibilidad de no saber, disponibilizando tus saberes a la experiencia del presente. Acompañate de la técnica, sí; acompañate de lo que reconocés como propio, sí; acompañate de la interpretación, sí, y del significado, ¡sí! Y con todos esos aliados, descubrí con curiosidad para qué estás en este momento, cómo es ponerte al servicio de tu complejidad frente a otros cuerpos que comparten este mismo viaje." },
+			{ type: "paragraph", text: "Complejo y a la vez sencillo: así llegamos a Danza Lab, con la necesidad de habitar la paradoja de transformarnos cuidando la esencia, de ser otrxs manifestando lo genuino; egos que danzan con egos, sin miedo y sin reparo." },
+			{ type: "heading", text: "La etiqueta" },
+			{ type: "paragraph", text: "Definirnos en una cualidad única e inamovible puede resultar confortable, pero incómodo para el propósito creativo. Alejarnos de las etiquetas propias o impuestas puede generar dolor, miedo, éxtasis, enternecimiento, quizás todo a la vez. Desde nuestra perspectiva, cualquiera que sea, la identificación estanca, porque inhibe las otras múltiples maneras en que también podemos ser." },
+			{ type: "paragraph", text: "Por eso te invitamos a detenerte a observar en qué momento llega la etiqueta, ese “yo soy” que te identifica. Luego, emprendé la danza para escuchar lo que te quiere decir, dónde se aloja en tu cuerpo, qué te trae, qué te implica. Ya sea en la incomodidad o en la supercomodidad, observar la etiqueta, danzarla y mantenerla a cierta distancia te abre la capacidad de tocarla de diferentes maneras, hasta descubrir tus posibilidades genuinas de estar siendo." },
+			{ type: "heading", text: "Ver la oportunidad" },
+			{ type: "paragraph", text: "Este es el principio del diálogo en la danza que proponemos. Por eso, lo que percibimos como “error”, si lo demoramos, representa la oportunidad de incursionar en movimientos no planeados, desconocidos hasta entonces. Si nos exploramos en lo desconocido, aparece la verdad más plena: la capacidad de estar con lo que acontece." },
+			{ type: "paragraph", text: "Fijate ahora cómo estás respirando, y después olvidate. Fijate adónde va tu atención y adónde tu sentir: muchas veces irán en sentidos opuestos, y ahí quizás el cuerpo se estire, se amalgame con tus miedos o tus corajes. ¿Cómo calificar eso de bueno o malo, correcto o incorrecto? Implicaría un extenso raciocinio, para el cual la experiencia no da tiempo: en el segundo pensamiento, ¡cambió!" },
+			{ type: "heading", text: "Aprender" },
+			{ type: "paragraph", text: "Quienes llegan a Danza Lab no buscan un conocimiento que pueda tomarse de otro. No enseñamos: habilitamos espacios donde desplegar eso que ya sabés, eso que está ahí en potencia para ser compartido, escuchado, y en ese gesto encontrar un cauce propio en tu carne." },
+			{ type: "paragraph", text: "Danza Lab propone que la danza no sea un hecho aislado de tu cotidianidad; que entrenes, que pongas el cuerpo y explores con curiosidad las preguntas que están por descubrirse. Eso requiere buscar silencios e indagar en las maneras en que hoy estás preparadx para explorar: qué vas encontrando, qué percibís que antes no. Y darle espacio a la experiencia antes de entrar en la etiqueta del “yo soy”. ¿Cómo sería quedarse en el “me está atravesando, sucediendo… ando, ando, ando…”?" },
+			{ type: "paragraph", text: "Bienvenidx a este espacio, donde la confusión, ese no saber y rechazar, ese convencimiento endurecido o esa manera de ver las cosas también son parte de la experiencia. Danzando a través de estas líneas, con reactividades, intereses y quizás ablandamientos, Danza Lab abre espacio para que te compartas así, como estás ahora, tal cual." },
+			{ type: "signature", text: "*Atto 2026*" },
+		],
+		media: [],
+	},
+	{
 		slug: "contacto",
 		category: "Notas de clase",
 		title: "Contacto",
