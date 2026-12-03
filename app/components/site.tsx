@@ -12,7 +12,25 @@ export function WhatsAppIcon({ className = "whatsapp-icon" }: { className?: stri
 }
 
 export function SiteNav() {
-  return <nav className="site-nav"><div className="nav-top"><Link className="logo" href="/">Danza<span>Lab</span></Link></div><ul className="nav-tabs">{links.map(([label, href]) => <li key={href}><Link className={href === "/ensaya" ? "nav-tab--ensaya" : undefined} href={href}>{label}</Link></li>)}</ul></nav>;
+  return (
+    <nav className="site-nav">
+      <div className="nav-top">
+        <Link className="logo" href="/">
+          Danza<span>Lab</span>
+        </Link>
+        <Link className="nav-search-rooms" href="/ensaya/salas">
+          Buscar salas
+        </Link>
+      </div>
+      <ul className="nav-tabs">
+        {links.map(([label, href]) => (
+          <li key={href}>
+            <Link href={href}>{label}</Link>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  );
 }
 
 export function WhatsAppFloat() {

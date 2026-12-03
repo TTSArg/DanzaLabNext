@@ -13,7 +13,9 @@ a { color: inherit; }
 .nav-tabs { display: flex; justify-content: center; gap: 0; overflow-x: auto; border-top: 1px solid rgba(255,255,255,.04); list-style: none; margin: 0; padding: 0; }
 .nav-tabs a, .nav-tabs .nav-tab-placeholder { display: block; padding: .65rem 1.4rem; color: var(--muted); font-size: .68rem; font-weight: 700; letter-spacing: 2.5px; text-decoration: none; text-transform: uppercase; white-space: nowrap; }
 .nav-tabs a:hover { color: var(--text); }
-.nav-tabs a.nav-tab--ensaya, .nav-tabs a.nav-tab--ensaya:hover { color: var(--fire); }
+.nav-search-rooms { display: inline-flex; align-items: center; padding: .48rem .85rem; border: 1px solid var(--fire); background: var(--fire); color: var(--bg); font-size: .66rem; font-weight: 700; letter-spacing: 1px; text-decoration: none; text-transform: uppercase; transition: background-color .2s, color .2s; }
+.nav-search-rooms:hover { background: transparent; color: var(--fire); }
+.nav-search-rooms:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
 .image-gallery-empty { display: grid; min-height: 220px; place-items: center; margin: 0; padding: 2rem; background: rgba(255,255,255,.025); border: 1px solid rgba(255,140,66,.14); color: var(--muted); text-align: center; }
 .image-gallery-error { margin: 0; padding: 1.2rem; background: rgba(184,52,52,.1); border: 1px solid rgba(255,110,110,.3); color: #ffd7d7; }
 .image-gallery-grid { columns: 260px; column-gap: 1.2rem; margin: 0; padding: 0; list-style: none; }
@@ -151,19 +153,19 @@ p { color: #aaa; }
 .ensaya-tabs button { padding: .4rem 0; border-bottom: 1px solid transparent; color: var(--muted); font-size: .75rem; letter-spacing: 2px; text-transform: uppercase; }
 .ensaya-tabs button.active { border-color: var(--fire); color: var(--fire); }
 .ensaya-publish { padding: .7rem 1.2rem; font-size: .65rem; letter-spacing: 1.5px; }
-.ensaya-hero { position: relative; overflow: hidden; padding: 4.5rem 2rem 5rem; background: radial-gradient(ellipse at 60% 30%, #2a1a0c 0%, #17140f 45%, var(--bg) 100%); text-align: center; }
+.ensaya-hero { position: relative; overflow: hidden; padding: 4.5rem 2rem 3.2rem; background: radial-gradient(ellipse at 60% 30%, #2a1a0c 0%, #17140f 45%, var(--bg) 100%); text-align: center; }
 .ensaya-hero-inner { position: relative; z-index: 1; max-width: 900px; margin: auto; }
 .ensaya-hero h1 { margin: .8rem 0 1rem; font-size: clamp(2.2rem, 6vw, 3.6rem); line-height: 1.08; }
-.ensaya-hero-inner > p { max-width: 52ch; margin: auto; color: #ccc; }
-.ensaya-search { display: grid; grid-template-columns: 1.2fr 1.2fr .8fr auto; gap: 12px; margin-top: 2.2rem; padding: 1.2rem; background: #1c211d; border: 1px solid rgba(255,140,66,.12); border-radius: 4px; text-align: left; }
+.ensaya-hero-inner > p { max-width: 52ch; margin: auto; color: #fff; font-size: 1.1rem; font-weight: 700; }
+.ensaya-search { display: grid; grid-template-columns: 1.2fr 1.2fr .8fr auto; gap: 8px; margin-top: 2.2rem; padding: 1.2rem; background: #1c211d; border: 1px solid rgba(255,140,66,.12); border-radius: 4px; text-align: left; }
 .ensaya-search label, .ensaya-modal label { display: flex; flex-direction: column; gap: 4px; color: var(--muted); font-size: .65rem; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; }
 .ensaya-search select, .ensaya-search input, .ensaya-modal input, .ensaya-modal select { min-width: 0; padding: 9px 10px; background: #141614; border: 1px solid rgba(255,255,255,.1); border-radius: 2px; color: var(--text); font-size: .85rem; }
 .ensaya-search .btn { align-self: end; height: 39px; padding: 0 1.5rem; font-size: .7rem; }
-.ensaya-filters { display: flex; max-width: 1000px; flex-wrap: wrap; align-items: center; gap: 10px; margin: 2.4rem auto 0; padding: 0 2rem; }
-.chip { padding: 7px 16px; background: transparent; border: 1px solid rgba(255,255,255,.14); border-radius: 2px; color: var(--muted); font-size: .7rem; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; }
+.ensaya-filters { display: flex; max-width: 1280px; flex-wrap: nowrap; align-items: center; gap: 6px; overflow-x: auto; margin: 1.6rem auto 0; padding: 0 2rem; }
+.chip { flex: 0 0 auto; padding: 6px 9px; background: transparent; border: 1px solid rgba(255,255,255,.14); border-radius: 2px; color: var(--muted); font-size: .62rem; font-weight: 600; letter-spacing: .8px; text-transform: uppercase; white-space: nowrap; }
 .chip.active { background: var(--sage, #52695a); border-color: var(--sage, #52695a); color: #fff; }
 .filters-sep { width: 1px; align-self: stretch; margin: 0 4px; background: rgba(255,255,255,.1); }
-.results-count { margin-left: auto; color: #777; font-size: .75rem; }
+.results-count { flex: 0 0 auto; margin-left: auto; color: #777; font-size: .75rem; white-space: nowrap; }
 .ensaya-results { display: grid; max-width: 1000px; grid-template-columns: repeat(3, 1fr); gap: 1.3rem; margin: 1.6rem auto 5rem; padding: 0 2rem; }
 .ensaya-card { display: flex; min-height: 245px; flex-direction: column; gap: .8rem; padding: 1.3rem; background: #1c211d; border: 1px solid rgba(255,140,66,.12); border-radius: 4px; cursor: pointer; transition: transform .25s, box-shadow .25s; }
 .ensaya-card:hover { transform: translateY(-3px); box-shadow: 0 20px 40px rgba(0,0,0,.4); }
@@ -238,7 +240,7 @@ p { color: #aaa; }
 .admin-preview-close { width: 100%; justify-content: center; }
 .modal-close { position: absolute; top: .7rem; right: .8rem; border: 0; background: transparent; color: var(--muted); font-size: 2rem; line-height: 1; cursor: pointer; }
 @media (max-width: 900px) { .ensaya-results { grid-template-columns: 1fr 1fr; } .ensaya-topbar { flex-wrap: wrap; padding: 1rem 1.2rem; } }
-@media (max-width: 620px) { .ensaya-search, .ensaya-results, .admin-grid { grid-template-columns: 1fr; } .ensaya-filters { padding: 0 1rem; } .filters-sep { display: none; } .results-count { width: 100%; margin-left: 0; } .ensaya-tabs { order: 3; width: 100%; justify-content: space-between; } .ensaya-tag { display: none; } }
+@media (max-width: 620px) { .ensaya-search, .ensaya-results, .admin-grid { grid-template-columns: 1fr; } .ensaya-filters { padding: 0 1rem; } .filters-sep { display: none; } .results-count { margin-left: auto; } .ensaya-tabs { order: 3; width: 100%; justify-content: space-between; } .ensaya-tag { display: none; } }
 .split { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; }
 .ensaya-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
 .ensaya-lead { margin-bottom: 1rem; }
