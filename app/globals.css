@@ -993,7 +993,7 @@ footer { padding: 2.5rem 2rem; background: #0a0a0a; border-top: 1px solid rgba(2
 .bitacora-comment p { margin: .3rem 0 0; white-space: pre-wrap; overflow-wrap: anywhere; }
 
 .landscapes-page { padding-top: 90px; }
-.landscape-project { position: relative; isolation: isolate; height: calc(100vh - 90px); height: calc(100svh - 90px); min-height: 540px; overflow: hidden; background: #101210; }
+.landscape-project { position: relative; isolation: isolate; height: calc(100vh - 90px); height: calc(100svh - 90px); min-height: 540px; overflow: hidden; scroll-margin-top: 104px; background: #101210; }
 .landscape-film { position: absolute; inset: 0; z-index: -2; background: #101210; }
 .landscape-film__media { display: block; width: 100%; height: 100%; border: 0; background: #101210; object-fit: cover; }
 .landscape-film--pending { display: grid; place-items: center; background: radial-gradient(ellipse at 50% 45%, rgba(173,109,47,.16), transparent 42%), radial-gradient(ellipse at 78% 72%, rgba(45,58,48,.46), transparent 50%), #101210; }
@@ -1005,11 +1005,11 @@ footer { padding: 2.5rem 2rem; background: #0a0a0a; border-top: 1px solid rgba(2
 .landscape-index { position: absolute; top: 1.5rem; right: 2rem; display: flex; gap: .85rem; }
 .landscape-index a { color: rgba(244,244,244,.55); font-size: .65rem; letter-spacing: .12em; text-decoration: none; transition: color .2s ease; }
 .landscape-index a:hover, .landscape-index a[aria-current="location"] { color: var(--fire); }
-.landscape-project__info { position: absolute; right: 0; bottom: 0; left: 0; padding: 2.5rem clamp(1.5rem, 7vw, 7rem); }
+.landscape-project__info { position: absolute; top: 1.5rem; left: clamp(1.25rem, 5vw, 4rem); z-index: 1; width: min(420px, calc(100% - 3rem)); padding: 0; pointer-events: none; }
 .landscape-project__eyebrow { color: rgba(244,244,244,.58); font-size: .65rem; letter-spacing: .16em; text-transform: uppercase; }
 .landscape-project__eyebrow span { color: rgba(244,244,244,.42); }
 .landscape-project__title { margin: .4rem 0 .7rem; color: rgba(244,244,244,.94); font-size: clamp(1.6rem, 4vw, 3.2rem); font-weight: 500; letter-spacing: .02em; line-height: 1.08; text-transform: none; }
-.landscape-project__details { width: fit-content; max-width: min(620px, 100%); color: rgba(244,244,244,.72); }
+.landscape-project__details { width: fit-content; max-width: min(620px, 100%); color: rgba(244,244,244,.72); pointer-events: auto; }
 .landscape-project__details summary { width: fit-content; color: rgba(244,244,244,.72); font-size: .72rem; letter-spacing: .08em; cursor: pointer; }
 .landscape-project__copy { max-height: 28vh; overflow-y: auto; margin-top: .75rem; padding: .9rem 1rem; background: rgba(10,12,10,.68); border-left: 1px solid rgba(255,140,66,.42); backdrop-filter: blur(8px); }
 .landscape-project__copy p { margin: 0; color: rgba(244,244,244,.78); font-size: .82rem; line-height: 1.7; }
@@ -1018,8 +1018,8 @@ footer { padding: 2.5rem 2rem; background: #0a0a0a; border-top: 1px solid rgba(2
 
 @media (max-width: 620px) {
   .landscapes-page { padding-top: 132px; }
-  .landscape-project { height: calc(100vh - 132px); height: calc(100svh - 132px); min-height: 500px; }
+  .landscape-project { height: calc(100vh - 132px); height: calc(100svh - 132px); min-height: 500px; scroll-margin-top: 142px; }
   .landscape-index { top: 1rem; right: 1.2rem; gap: .65rem; }
-  .landscape-project__info { padding: 1.6rem 1.25rem 2rem; }
+  .landscape-project__info { top: 1rem; left: 1.25rem; width: min(58vw, 340px); }
   .landscape-project__copy { max-height: 34vh; }
 }

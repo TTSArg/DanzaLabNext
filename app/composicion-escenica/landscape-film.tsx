@@ -28,9 +28,15 @@ function getEmbedUrl(source: string) {
 
   if (host === "vimeo.com" || host === "player.vimeo.com") {
     const videoId = url.pathname.match(/\/(?:video\/)?(\d+)/)?.[1];
-    return videoId
-      ? `https://player.vimeo.com/video/${videoId}?muted=1&playsinline=1`
-      : null;
+    if (!videoId) return null;
+
+    if (host === "player.vimeo.com") {
+      const embedUrl = new URL(`https://player.vimeo.com/video/${videoId}`);
+      embedUrl.search = url.search;
+      return embedUrl.toString();
+    }
+
+    return `https://player.vimeo.com/video/${videoId}?muted=1&playsinline=1`;
   }
 
   return null;
@@ -58,7 +64,7 @@ export default function LandscapeFilm({ title, video }: LandscapeFilmProps) {
           className="landscape-film__media"
           src={embedUrl}
           title={`Video de ${title}`}
-          allow="picture-in-picture; fullscreen"
+          allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media"
           referrerPolicy="strict-origin-when-cross-origin"
         />
       </div>
