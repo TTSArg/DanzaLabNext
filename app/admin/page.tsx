@@ -432,34 +432,7 @@ export default function AdminPage() {
 
         {error && <p className="admin-error">{error}</p>}
 
-        <div className="admin-panel admin-bitacora-panel">
-          <BitacoraPostManager />
-          <BitacoraCommentManager />
-        </div>
-
-        <div className="admin-panel admin-bitacora-panel">
-          <ImagenGalleryManager />
-        </div>
-
         <div className="admin-grid">
-          <div className="admin-panel">
-            <h3>Espacios activos</h3>
-            <p className="hint">Los que ya están publicados en el buscador.</p>
-
-            {spaces.length ? (
-              spaces.map((space) => (
-                <div className="space-list-item" key={space.id}>
-                  <span>{space.nombre} · {space.barrio ?? "Sin barrio"}</span>
-                  <span>{space.tipo ?? "Formación"}</span>
-                </div>
-              ))
-            ) : (
-              <p className="hint">No hay espacios activos todavía.</p>
-            )}
-
-            <button className="btn btn-add" onClick={removeActiveSpaces} disabled={!spaces.length}>Eliminar salas</button>
-          </div>
-
           <div className="admin-panel">
             <h3>Solicitudes pendientes</h3>
             <p className="hint">Revisión previa antes de publicar.</p>
@@ -539,6 +512,36 @@ export default function AdminPage() {
 
             <Link className="btn-outline" href="/ensaya/salas">Ver listado público</Link>
           </div>
+
+          <div className="admin-panel">
+            <h3>Espacios activos</h3>
+            <p className="hint">Los que ya están publicados en el buscador.</p>
+
+            {spaces.length ? (
+              spaces.map((space) => (
+                <div className="space-list-item" key={space.id}>
+                  <span>{space.nombre} · {space.barrio ?? "Sin barrio"}</span>
+                  <span>{space.tipo ?? "Formación"}</span>
+                </div>
+              ))
+            ) : (
+              <p className="hint">No hay espacios activos todavía.</p>
+            )}
+
+            <button className="btn btn-add" onClick={removeActiveSpaces} disabled={!spaces.length}>Eliminar salas</button>
+          </div>
+        </div>
+
+        <div className="admin-panel admin-bitacora-panel">
+          <BitacoraCommentManager />
+        </div>
+
+        <div className="admin-panel admin-bitacora-panel">
+          <ImagenGalleryManager />
+        </div>
+
+        <div className="admin-panel admin-bitacora-panel">
+          <BitacoraPostManager />
         </div>
       </div>
 

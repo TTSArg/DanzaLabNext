@@ -12,7 +12,7 @@ type GalleryImage = {
 	id: string;
 	storage_path: string;
 	alt_text: string;
-	caption: string;
+	caption: string | null;
 	created_at: string;
 };
 
@@ -34,6 +34,11 @@ export default function ImagenGalleryManager() {
 	const [formError, setFormError] = useState("");
 	const [message, setMessage] = useState("");
 	const [isUploading, setIsUploading] = useState(false);
+	const [captionDrafts, setCaptionDrafts] = useState<Record<string, string>>({});
+	const [savingCaptionId, setSavingCaptionId] = useState<string | null>(null);
+	const [deletingImageId, setDeletingImageId] = useState<string | null>(null);
+	const [galleryActionError, setGalleryActionError] = useState("");
+	const [galleryActionMessage, setGalleryActionMessage] = useState("");
 	const formRef = useRef<HTMLFormElement>(null);
 
 	const loadImages = useCallback(async () => {
@@ -145,6 +150,95 @@ export default function ImagenGalleryManager() {
 		}
 	}
 
+	async function saveCaption(image: GalleryImage) {
+		const caption = (captionDrafts[image.id] ?? image.caption ?? "").trim();
+		setGalleryActionError("");
+		setGalleryActionMessage("");
+		setSavingCaptionId(image.id);
+
+		try {
+			const { data, error } = await supabase
+				.from("imagen_gallery")
+				.update({ caption })
+				.eq("id", image.id)
+				.select("id")
+				.maybeSingle();
+			if (error) {
+				throw new Error(error.message);
+			}
+			if (!data) {
+				throw new Error("No se encontró la foto o no tienes permiso para editarla.");
+			}
+
+			setImages((current) => current.map((item) => item.id === image.id ? { ...item, caption } : item));
+			setCaptionDrafts((current) => {
+				const next = { ...current };
+				delete next[image.id];
+				return next;
+			});
+			setGalleryActionMessage("Epígrafe guardado.");
+		} catch (error) {
+			console.error("Image gallery caption update error:", error);
+			const details = error instanceof Error ? error.message : "Error desconocido";
+			setGalleryActionError(`No se pudo guardar el epígrafe: ${details}`);
+		} finally {
+			setSavingCaptionId(null);
+		}
+	}
+
+	async function deleteImage(image: GalleryImage) {
+		if (!window.confirm(`¿Eliminar "${image.alt_text}" de la galería? Esta acción no se puede deshacer.`)) {
+			return;
+		}
+
+		setGalleryActionError("");
+		setGalleryActionMessage("");
+		setDeletingImageId(image.id);
+		let galleryEntryDeleted = false;
+
+		try {
+			const { data, error } = await supabase
+				.from("imagen_gallery")
+				.delete()
+				.eq("id", image.id)
+				.select("id")
+				.maybeSingle();
+			if (error) {
+				throw new Error(error.message);
+			}
+			if (!data) {
+				throw new Error("No se encontró la foto o no tienes permiso para eliminarla.");
+			}
+
+			galleryEntryDeleted = true;
+			setImages((current) => current.filter((item) => item.id !== image.id));
+			setCaptionDrafts((current) => {
+				const next = { ...current };
+				delete next[image.id];
+				return next;
+			});
+
+			const { error: storageError } = await supabase.storage
+				.from(MEDIA_BUCKET)
+				.remove([image.storage_path]);
+			if (storageError) {
+				throw new Error(storageError.message);
+			}
+
+			setGalleryActionMessage("Foto eliminada.");
+		} catch (error) {
+			console.error("Image gallery delete error:", error);
+			const details = error instanceof Error ? error.message : "Error desconocido";
+			setGalleryActionError(
+				galleryEntryDeleted
+					? `La foto se quitó de la galería, pero no se pudo borrar el archivo: ${details}`
+					: `No se pudo eliminar la foto: ${details}`,
+			);
+		} finally {
+			setDeletingImageId(null);
+		}
+	}
+
 	return (
 		<section className="imagen-gallery-admin-manager" aria-labelledby="imagen-gallery-admin-heading">
 			<div className="imagen-gallery-admin-manager__header">
@@ -196,6 +290,8 @@ export default function ImagenGalleryManager() {
 
 			<div className="imagen-gallery-admin-manager__list">
 				<h3>Imágenes publicadas</h3>
+				{galleryActionError && <p className="admin-error" role="alert">{galleryActionError}</p>}
+				{galleryActionMessage && <p className="imagen-gallery-admin-manager__message" role="status">{galleryActionMessage}</p>}
 				{loadError ? (
 					<p className="admin-error" role="alert">{loadError}</p>
 				) : isLoading ? (
@@ -206,6 +302,8 @@ export default function ImagenGalleryManager() {
 					<ul className="imagen-gallery-admin-list">
 						{images.map((image) => {
 							const src = supabase.storage.from(MEDIA_BUCKET).getPublicUrl(image.storage_path).data.publicUrl;
+							const caption = captionDrafts[image.id] ?? image.caption ?? "";
+							const captionChanged = caption.trim() !== (image.caption ?? "");
 
 							return (
 								<li key={image.id} className="imagen-gallery-admin-item">
@@ -214,7 +312,34 @@ export default function ImagenGalleryManager() {
 									</div>
 									<div className="imagen-gallery-admin-item__details">
 										<strong>{image.alt_text}</strong>
-										{image.caption && <p>{image.caption}</p>}
+										<label className="imagen-gallery-admin-item__caption">
+											Epígrafe
+											<textarea
+												value={caption}
+												onChange={(event) => setCaptionDrafts((current) => ({ ...current, [image.id]: event.target.value }))}
+												rows={2}
+												placeholder="Agregar un epígrafe"
+												disabled={savingCaptionId !== null || deletingImageId !== null}
+											/>
+										</label>
+										<div className="imagen-gallery-admin-item__actions">
+											<button
+												className="btn-outline"
+												type="button"
+												disabled={savingCaptionId !== null || deletingImageId !== null || !captionChanged}
+												onClick={() => void saveCaption(image)}
+											>
+												{savingCaptionId === image.id ? "Guardando..." : "Guardar epígrafe"}
+											</button>
+											<button
+												className="mini-btn mini-btn--reject"
+												type="button"
+												disabled={deletingImageId !== null || savingCaptionId !== null}
+												onClick={() => void deleteImage(image)}
+											>
+												{deletingImageId === image.id ? "Eliminando..." : "Eliminar foto"}
+											</button>
+										</div>
 									</div>
 								</li>
 							);

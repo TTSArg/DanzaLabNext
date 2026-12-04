@@ -1,16 +1,18 @@
 import { PageIntro } from "../components/site";
 import { supabase } from "../../lib/supabase";
+import ImageGallery from "./image-gallery";
 
 type GalleryImage = {
 	id: string;
 	storage_path: string;
 	alt_text: string;
+	caption: string | null;
 };
 
 export default async function ImagenPage() {
 	const { data: images, error } = await supabase
 		.from("imagen_gallery")
-		.select("id, storage_path, alt_text")
+		.select("id, storage_path, alt_text, caption")
 		.eq("is_published", true)
 		.order("sort_order", { ascending: true })
 		.order("created_at", { ascending: false });
@@ -32,27 +34,14 @@ export default async function ImagenPage() {
 						No se pudo cargar la galería. Intenta de nuevo más tarde.
 					</p>
 				) : images?.length ? (
-					<ul className="image-gallery-grid" aria-label="Galería de imágenes">
-						{images.map((image: GalleryImage) => {
-							const src = supabase.storage
-								.from("imagen-gallery")
-								.getPublicUrl(image.storage_path).data.publicUrl;
-
-							return (
-								<li key={image.id}>
-									{/* eslint-disable-next-line @next/next/no-img-element -- Uses the remote image's intrinsic proportions. */}
-									<img
-										className="image-gallery-image"
-										src={src}
-										alt={image.alt_text}
-										loading="lazy"
-										suppressHydrationWarning
-										decoding="async"
-									/>
-								</li>
-							);
-						})}
-					</ul>
+					<ImageGallery
+						images={images.map((image: GalleryImage) => ({
+							id: image.id,
+							src: supabase.storage.from("imagen-gallery").getPublicUrl(image.storage_path).data.publicUrl,
+							altText: image.alt_text,
+							caption: image.caption,
+						}))}
+					/>
 				) : (
 					<p className="image-gallery-empty">Todavía no hay imágenes para mostrar.</p>
 				)}
