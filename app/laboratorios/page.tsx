@@ -178,7 +178,7 @@ export default function LaboratoriosPage() {
 					</section>
 				</div>
 
-				<p className="composition-note"><em>Explora otras propuestas en &quot;Composición escénica&quot;</em> <Link href="/composicion-escenica" aria-label="Ir a Composición escénica">→</Link></p>
+				<p className="composition-note"><em>Explorá otras propuestas en Composición Escénica</em> <Link href="/composicion-escenica" aria-label="Ir a Composición Escénica">→</Link></p>
 				<div className="button-row"><Link className="btn-outline" href="/novedades">Ver próximas fechas</Link></div>
 			</div>
 		</main>

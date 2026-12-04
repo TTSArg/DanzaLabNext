@@ -17,7 +17,7 @@ export function SiteNav() {
     <nav className="site-nav">
       <div className="nav-top">
         <Link className="logo" href="/">
-          Danza<span>Lab</span>
+          Danza<span>Lab</span><span className="logo-tango">Tango</span>
         </Link>
         <Link className="nav-search-rooms" href="/ensaya/salas">
           Buscar salas
