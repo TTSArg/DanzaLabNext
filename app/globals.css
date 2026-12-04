@@ -32,25 +32,9 @@ a { color: inherit; }
   .image-gallery-image { transition: border-color 120ms ease, box-shadow 120ms ease; }
   .image-gallery-grid > li:hover .image-gallery-image,
   .image-gallery-grid > li:focus-within .image-gallery-image { transform: none; }
-  .image-gallery-dialog[open] { animation: image-gallery-dialog-fade 120ms ease-out both; }
-  .image-gallery-dialog[open]::backdrop { animation-duration: 120ms; }
 }
 .image-gallery-dialog { position: fixed; top: 50%; left: 50%; width: fit-content; max-width: calc(100vw - 2rem); max-height: calc(100vh - 2rem); margin: 0; overflow: auto; padding: 1rem; transform: translate(-50%, -50%); background: rgba(192,192,192,.28); border: 0; border-radius: 6px; color: var(--text); box-shadow: 0 24px 70px rgba(0,0,0,.4); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
 .image-gallery-dialog::backdrop { background: rgba(0,0,0,.8); }
-.image-gallery-dialog[open] { animation: image-gallery-dialog-enter 320ms cubic-bezier(.16,1,.3,1) both; }
-.image-gallery-dialog[open]::backdrop { animation: image-gallery-backdrop-enter 260ms ease-out both; }
-@keyframes image-gallery-dialog-enter {
-  from { opacity: 0; transform: translate(-50%, -47%) scale(.97); }
-  to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
-}
-@keyframes image-gallery-backdrop-enter {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-@keyframes image-gallery-dialog-fade {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
 .image-gallery-dialog__content, .image-gallery-dialog__frame { width: fit-content; max-width: 100%; }
 .image-gallery-dialog__frame { position: relative; display: grid; place-items: center; padding: .25rem; background: rgba(192,192,192,.13); border: 1px solid rgba(220,220,220,.45); border-radius: 4px; }
 .image-gallery-dialog__image { display: block; width: auto; height: auto; max-width: calc(94vw - 4rem); max-height: calc(100vh - 8rem); object-fit: contain; }

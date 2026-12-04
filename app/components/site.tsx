@@ -20,7 +20,7 @@ export function SiteNav() {
           Danza<span>Lab</span><span className="logo-tango">Tango</span>
         </Link>
         <Link className="nav-search-rooms" href="/ensaya/salas">
-          Buscar salas
+          Buscar salas de ensayo
         </Link>
       </div>
       <ul className="nav-tabs">

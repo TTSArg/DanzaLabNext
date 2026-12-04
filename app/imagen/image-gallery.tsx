@@ -13,11 +13,27 @@ type GalleryImage = {
 export default function ImageGallery({ images }: { images: GalleryImage[] }) {
 	const [selectedImage, setSelectedImage] = useState<GalleryImage | null>(null);
 	const dialogRef = useRef<HTMLDialogElement>(null);
+	const animationRef = useRef<Animation | null>(null);
 
 	useEffect(() => {
 		const dialog = dialogRef.current;
 		if (selectedImage && dialog && !dialog.open) {
+			animationRef.current?.cancel();
 			dialog.showModal();
+			const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+			animationRef.current = dialog.animate(
+				prefersReducedMotion
+					? [{ opacity: 0 }, { opacity: 1 }]
+					: [
+							{ opacity: 0, transform: "translate(-50%, -47%) scale(.97)" },
+							{ opacity: 1, transform: "translate(-50%, -50%) scale(1)" },
+						],
+				{
+					duration: prefersReducedMotion ? 120 : 320,
+					easing: prefersReducedMotion ? "ease-out" : "cubic-bezier(.16, 1, .3, 1)",
+					fill: "both",
+				},
+			);
 		}
 	}, [selectedImage]);
 
@@ -25,6 +41,8 @@ export default function ImageGallery({ images }: { images: GalleryImage[] }) {
 		if (dialogRef.current?.open) {
 			dialogRef.current.close();
 		}
+		animationRef.current?.cancel();
+		animationRef.current = null;
 		setSelectedImage(null);
 	}
 
@@ -63,7 +81,11 @@ export default function ImageGallery({ images }: { images: GalleryImage[] }) {
 				aria-label="Vista ampliada de la imagen"
 				ref={dialogRef}
 				onClick={handleDialogClick}
-				onClose={() => setSelectedImage(null)}
+				onClose={() => {
+					animationRef.current?.cancel();
+					animationRef.current = null;
+					setSelectedImage(null);
+				}}
 			>
 				{selectedImage && (
 					<div className="image-gallery-dialog__content">
