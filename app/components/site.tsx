@@ -1,4 +1,5 @@
 import Link from "next/link";
+import type { ReactNode } from "react";
 
 const links = [["Laboratorios", "/laboratorios"], ["Composición Escénica", "/composicion-escenica"], ["App Ensaya", "/ensaya"], ["Bitácora", "/bitacora"], ["Novedades", "/novedades"], ["Imagen", "/imagen"]];
 
@@ -47,6 +48,6 @@ export function WhatsAppFloat() {
   );
 }
 
-export function SiteFooter() { return <footer><div className="flogo">Danza Lab</div><p className="ffrase">“Danzar en el estado presente abre el camino hacia nosotros mismos”</p><small>© 2025 Danza Lab · Buenos Aires · Artes del Movimiento</small></footer>; }
+export function SiteFooter() { return <footer><div className="flogo">Danza Lab</div><p className="ffrase">“Danzar en el estado presente abre el camino hacia nosotros mismos”</p><small>© 2025 Danza Lab · Buenos Aires · Artes del Movimiento</small><p>Diseñado y desarrollado por <a href="https://ttdigitales.com.ar/" target="_blank" rel="noreferrer"><img src="/ttdigital-icon.svg" alt="" className="ttdigital-footer-icon" />TTDigitales</a></p></footer>; }
 
-export function PageIntro({ label, title, description }: { label: string; title: string; description?: string }) { return <header className="inner-header"><div className="inner-label">{label}</div><h2>{title}</h2><div className="divider" />{description && <p>{description}</p>}</header>; }
+export function PageIntro({ label, title, description, action }: { label: string; title: string; description?: string; action?: ReactNode }) { return <header className="inner-header"><div className="inner-label">{label}</div><div className="inner-header-title"><h2>{title}</h2>{action}</div><div className="divider" />{description && <p>{description}</p>}</header>; }

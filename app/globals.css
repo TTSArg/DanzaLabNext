@@ -68,6 +68,9 @@ h1 { margin: 0 0 .5rem; color: var(--text); font-size: clamp(3.5rem, 10vw, 8rem)
 .site-nav.solid { background: rgba(18,18,18,.99); border-bottom-color: rgba(255,140,66,.2); }
 .inner { max-width: 1080px; margin: auto; padding: 4rem 2rem 6rem; }
 .inner-header { margin-bottom: 3rem; }
+.inner-header-title { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.inner-header-title h2 { margin-bottom: 0; }
+.inner-header-title .btn-outline { flex: 0 0 auto; padding: .6rem 1rem; font-size: .65rem; letter-spacing: 1px; }
 .inner-label, .lab-tag, .nov-type, .bit-tag { color: var(--fire); font-size: .66rem; letter-spacing: 4px; text-transform: uppercase; }
 h2 { margin: 0 0 1rem; font-size: clamp(1.8rem, 4.5vw, 3rem); font-weight: 800; letter-spacing: 2px; line-height: 1.05; text-transform: uppercase; }
 h3 { margin: 0 0 .6rem; font-size: .9rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; }
@@ -161,11 +164,11 @@ p { color: #aaa; }
 .ensaya-search label, .ensaya-modal label { display: flex; flex-direction: column; gap: 4px; color: var(--muted); font-size: .65rem; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; }
 .ensaya-search select, .ensaya-search input, .ensaya-modal input, .ensaya-modal select { min-width: 0; padding: 9px 10px; background: #141614; border: 1px solid rgba(255,255,255,.1); border-radius: 2px; color: var(--text); font-size: .85rem; }
 .ensaya-search .btn { align-self: end; height: 39px; padding: 0 1.5rem; font-size: .7rem; }
-.ensaya-filters { display: flex; max-width: 1280px; flex-wrap: nowrap; align-items: center; gap: 6px; overflow-x: auto; margin: 1.6rem auto 0; padding: 0 2rem; }
+.ensaya-filters { display: flex; max-width: 1280px; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px; margin: 1.6rem auto 0; padding: 0 2rem; }
 .chip { flex: 0 0 auto; padding: 6px 9px; background: transparent; border: 1px solid rgba(255,255,255,.14); border-radius: 2px; color: var(--muted); font-size: .62rem; font-weight: 600; letter-spacing: .8px; text-transform: uppercase; white-space: nowrap; }
 .chip.active { background: var(--sage, #52695a); border-color: var(--sage, #52695a); color: #fff; }
 .filters-sep { width: 1px; align-self: stretch; margin: 0 4px; background: rgba(255,255,255,.1); }
-.results-count { flex: 0 0 auto; margin-left: auto; color: #777; font-size: .75rem; white-space: nowrap; }
+.results-count { flex: 0 0 auto; margin-left: 0; color: #777; font-size: .75rem; white-space: nowrap; }
 .ensaya-results { display: grid; max-width: 1000px; grid-template-columns: repeat(3, 1fr); gap: 1.3rem; margin: 1.6rem auto 5rem; padding: 0 2rem; }
 .ensaya-card { display: flex; min-height: 245px; flex-direction: column; gap: .8rem; padding: 1.3rem; background: #1c211d; border: 1px solid rgba(255,140,66,.12); border-radius: 4px; cursor: pointer; transition: transform .25s, box-shadow .25s; }
 .ensaya-card:hover { transform: translateY(-3px); box-shadow: 0 20px 40px rgba(0,0,0,.4); }
@@ -240,7 +243,7 @@ p { color: #aaa; }
 .admin-preview-close { width: 100%; justify-content: center; }
 .modal-close { position: absolute; top: .7rem; right: .8rem; border: 0; background: transparent; color: var(--muted); font-size: 2rem; line-height: 1; cursor: pointer; }
 @media (max-width: 900px) { .ensaya-results { grid-template-columns: 1fr 1fr; } .ensaya-topbar { flex-wrap: wrap; padding: 1rem 1.2rem; } }
-@media (max-width: 620px) { .ensaya-search, .ensaya-results, .admin-grid { grid-template-columns: 1fr; } .ensaya-filters { padding: 0 1rem; } .filters-sep { display: none; } .results-count { margin-left: auto; } .ensaya-tabs { order: 3; width: 100%; justify-content: space-between; } .ensaya-tag { display: none; } }
+@media (max-width: 620px) { .ensaya-search, .ensaya-results, .admin-grid { grid-template-columns: 1fr; } .ensaya-filters { padding: 0 1rem; } .filters-sep { display: none; } .ensaya-tabs { order: 3; width: 100%; justify-content: space-between; } .ensaya-tag { display: none; } }
 .split { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; }
 .ensaya-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
 .ensaya-lead { margin-bottom: 1rem; }
@@ -266,6 +269,7 @@ p { color: #aaa; }
 footer { padding: 2.5rem 2rem; background: #0a0a0a; border-top: 1px solid rgba(255,140,66,.08); text-align: center; }
 .flogo { margin-bottom: .4rem; color: var(--fire); font-size: 1.1rem; font-weight: 800; letter-spacing: 5px; }
 .ffrase { color: #555; font-style: italic; }
+.ttdigital-footer-icon { display: inline-block; width: auto; height: 1em; margin-right: .25em; vertical-align: -.15em; }
 .ensaya-publish-form {
   position: relative;
   width: min(680px, 100%);

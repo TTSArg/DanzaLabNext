@@ -12,7 +12,11 @@ export default async function SalasPage() {
     return (
       <main className="page">
         <div className="inner">
-          <PageIntro label="App Ensaya" title="Salas de ensayo" />
+          <PageIntro
+            label="App Ensaya"
+            title="Salas de ensayo"
+            action={<Link href="/ensaya" className="btn-outline">Buscar por zona</Link>}
+          />
           <p className="status-message">No pudimos cargar las salas. Intentá nuevamente más tarde.</p>
         </div>
       </main>
@@ -26,6 +30,7 @@ export default async function SalasPage() {
           label="App Ensaya · Buenos Aires"
           title="Salas de ensayo"
           description="Encontrá el espacio adecuado para que tu práctica pueda ocurrir. Explorá salas activas por zona, precio y disponibilidad."
+          action={<Link href="/ensaya" className="btn-outline">Buscar por zona</Link>}
         />
         {salas?.length ? (
           <div className="sala-grid">

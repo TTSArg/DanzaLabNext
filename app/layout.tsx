@@ -21,6 +21,9 @@ export const metadata: Metadata = {
   },
   description:
     "Danza Lab conecta laboratorios de danza, salas de ensayo, composición escénica y formación artística en Buenos Aires.",
+  icons: {
+    icon: "/icon.svg",
+  },
   keywords: [
     "Danza Lab",
     "salas de ensayo",
