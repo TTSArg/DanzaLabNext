@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 export default function BitacoraParagraph({
 	text,
 	className,
@@ -7,7 +9,11 @@ export default function BitacoraParagraph({
 }) {
 	return (
 		<p className={className}>
-			{text.split(/(\*\*[^*]+\*\*|\*[^*]+\*)/g).map((part, index) => {
+			{text.split(/(\[[^\]]+\]\(\/bitacora\/[a-z0-9]+(?:-[a-z0-9]+)*\)|\*\*[^*]+\*\*|\*[^*]+\*)/g).map((part, index) => {
+				const linkMatch = part.match(/^\[([^\]]+)\]\((\/bitacora\/[a-z0-9]+(?:-[a-z0-9]+)*)\)$/);
+				if (linkMatch) {
+					return <Link href={linkMatch[2]} key={index}>{linkMatch[1]}</Link>;
+				}
 				if (part.startsWith("**") && part.endsWith("**")) {
 					return <strong key={index}>{part.slice(2, -2)}</strong>;
 				}
