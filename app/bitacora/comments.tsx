@@ -74,9 +74,31 @@ export default function BitacoraComments({ slug }: { slug: string }) {
 				console.error("Bitacora comment submission error:", error);
 				setMessage("No se pudo publicar el comentario. Intenta de nuevo más tarde.");
 			} else {
+				let notificationSent = false;
+				try {
+					const response = await fetch("/api/pending-review-notification", {
+						method: "POST",
+						headers: { "Content-Type": "application/json" },
+						body: JSON.stringify({
+							type: "comment",
+							comment: { name: cleanName, slug, body: cleanBody },
+						}),
+					});
+					notificationSent = response.ok;
+					if (!response.ok) {
+						console.error("Pending comment email notification failed:", response.status);
+					}
+				} catch (notificationError) {
+					console.error("Pending comment email notification failed:", notificationError);
+				}
+
 				setName("");
 				setBody("");
-				setMessage("Tu comentario quedó pendiente de aprobación. Gracias por participar.");
+				setMessage(
+					notificationSent
+						? "Tu comentario quedó pendiente de aprobación. Gracias por participar."
+						: "Tu comentario quedó pendiente de aprobación, pero no pudimos avisar al equipo. Gracias por participar.",
+				);
 			}
 		} catch (error) {
 			console.error("Bitacora comment submission error:", error);

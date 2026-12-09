@@ -203,6 +203,8 @@ export default function EnsayaPage() {
   const [selected, setSelected] = useState<Space | null>(null); const [previewRequest, setPreviewRequest] = useState<PendingRequest | null>(null); const [showPublish, setShowPublish] = useState(false);
   const [publishForm, setPublishForm] = useState<PublishForm>(initialPublishForm);
   const [publishSubmitted, setPublishSubmitted] = useState(false);
+  const [notificationIssue, setNotificationIssue] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitPressed, setSubmitPressed] = useState(false);
   const [uploadingImage, setUploadingImage] = useState(false);
   const [imagePreviewUrl, setImagePreviewUrl] = useState<string | null>(null);
@@ -377,6 +379,8 @@ export default function EnsayaPage() {
       return;
     }
 
+    setIsSubmitting(true);
+
     let uploadedImageUrl: string | null = null;
     if (publishForm.imageFile) {
       setUploadingImage(true);
@@ -385,6 +389,7 @@ export default function EnsayaPage() {
       } catch (uploadError) {
         console.error("Room image upload failed:", uploadError);
         alert(`No pudimos subir la imagen: ${uploadError instanceof Error ? uploadError.message : "error desconocido"}`);
+        setIsSubmitting(false);
         return;
       } finally {
         setUploadingImage(false);
@@ -410,6 +415,7 @@ export default function EnsayaPage() {
       } catch (uploadError) {
         console.error("Additional room images upload failed:", uploadError);
         alert(`No pudimos subir una de las fotos adicionales: ${uploadError instanceof Error ? uploadError.message : "error desconocido"}`);
+        setIsSubmitting(false);
         return;
       } finally {
         setUploadingImage(false);
@@ -461,16 +467,45 @@ export default function EnsayaPage() {
       if (retryError) {
         console.error("Supabase retry insert error:", retryError);
         alert("No pudimos guardar la solicitud. Revisá la conexión con la base de datos.");
+        setIsSubmitting(false);
         return;
       }
     } else if (error) {
       console.error("Supabase insert error:", error);
       alert("No pudimos guardar la solicitud. Revisá la conexión con la base de datos.");
+      setIsSubmitting(false);
       return;
     }
 
+    let notificationSent = false;
+    try {
+      const response = await fetch("/api/pending-review-notification", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          type: "space",
+          space: {
+            name: payload.nombre_espacio,
+            contact: payload.contacto,
+            email: payload.email,
+            phone: payload.whatsapp,
+            neighborhood: payload.barrio,
+            serviceType: payload.tipo_servicio,
+          },
+        }),
+      });
+      notificationSent = response.ok;
+      if (!response.ok) {
+        console.error("Pending room email notification failed:", response.status);
+      }
+    } catch (notificationError) {
+      console.error("Pending room email notification failed:", notificationError);
+    }
+
+    setNotificationIssue(!notificationSent);
     setSubmitPressed(true);
     setPublishSubmitted(true);
+    setIsSubmitting(false);
     await loadPendingSpaces();
   }
 
@@ -518,18 +553,32 @@ export default function EnsayaPage() {
 
     const { fotos_adicionales, ...baseApprovedSpace } = approvedSpace;
     const insertPayload = fotos_adicionales?.length ? approvedSpace : baseApprovedSpace;
-    const { error: insertError } = await supabase.from("salas").insert([insertPayload]);
+    const { data: insertedSpace, error: insertError } = await supabase
+      .from("salas")
+      .insert([insertPayload])
+      .select("id")
+      .single();
+    let createdSpaceId: string | null = insertedSpace?.id == null ? null : String(insertedSpace.id);
 
     if (insertError && fotos_adicionales?.length && /fotos_adicionales|does not exist|column .* not exist/i.test(insertError.message || "")) {
-      const { error: retryError } = await supabase.from("salas").insert([baseApprovedSpace]);
-      if (retryError) {
+      const { data: retryData, error: retryError } = await supabase
+        .from("salas")
+        .insert([baseApprovedSpace])
+        .select("id")
+        .single();
+      if (retryError || !retryData) {
         console.error("Approve retry insert error:", retryError);
         alert("No pudimos aprobar esta solicitud.");
         return;
       }
+      createdSpaceId = String(retryData.id);
     } else if (insertError) {
       console.error("Approve insert error:", insertError);
       alert("No pudimos aprobar esta solicitud.");
+      return;
+    } else if (!insertedSpace) {
+      console.error("Approve insert did not return the new room ID.");
+      alert("No pudimos recuperar el enlace de la sala publicada.");
       return;
     }
 
@@ -538,6 +587,28 @@ export default function EnsayaPage() {
       console.error("Approve update error:", updateError);
       alert("La sala se creó, pero no pudimos actualizar el estado de la solicitud.");
       return;
+    }
+
+    const emailToSend = String(request.email ?? "").trim();
+    if (emailToSend && createdSpaceId !== null) {
+      try {
+        const response = await fetch("/api/approval-notification", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            to: emailToSend,
+            spaceName: request.nombre_espacio,
+            contactName: request.contacto,
+            spaceId: createdSpaceId,
+          }),
+        });
+        if (!response.ok) {
+          throw new Error(`Notification request failed with status ${response.status}`);
+        }
+      } catch (notificationError) {
+        console.error("Approval email notification failed:", notificationError);
+        alert("La sala quedó aprobada, pero no se pudo enviar el email al propietario.");
+      }
     }
 
     await loadPublicSpaces();
@@ -554,6 +625,8 @@ export default function EnsayaPage() {
   function closePublishModal() {
     setShowPublish(false);
     setPublishSubmitted(false);
+    setNotificationIssue(false);
+    setIsSubmitting(false);
     setSubmitPressed(false);
     setPublishForm(initialPublishForm);
   }
@@ -907,13 +980,16 @@ export default function EnsayaPage() {
                 Entiendo las condiciones para sumar mi espacio y confirmo que soy dueño/a, coordinador/a, encargado/a u otra persona autorizada de este lugar.
               </label>
 
-              <button className={`btn-submit ${submitPressed ? "is-clicked" : ""}`} type="submit">Enviar espacio para revisión</button>
+              <button className={`btn-submit ${submitPressed ? "is-clicked" : ""}`} type="submit" disabled={isSubmitting} aria-busy={isSubmitting}>
+                {isSubmitting ? "Procesando..." : "Enviar espacio para revisión"}
+              </button>
               <p className="footer-note">Un espacio del equipo de Ensaya revisa cada solicitud antes de publicarla.</p>
             </form>
           ) : (
             <div className="confirm show">
               <h2>¡Gracias!</h2>
               <p>Recibimos los datos de tu espacio. Nuestro equipo los revisa y, una vez aprobado, aparece en el buscador de Ensaya — te avisamos por el medio que elegiste cuando esté publicado.</p>
+              {notificationIssue && <p role="status">No pudimos enviar el aviso al equipo, pero tu solicitud quedó guardada correctamente.</p>}
             </div>
           )}
         </div>

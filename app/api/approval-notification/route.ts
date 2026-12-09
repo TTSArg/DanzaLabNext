@@ -1,15 +1,39 @@
 import { NextResponse } from "next/server";
 import nodemailer from "nodemailer";
 
+function escapeHtml(value: string): string {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
 export async function POST(request: Request) {
   try {
     const body = await request.json();
     const to = String(body.to ?? "").trim();
-    const spaceName = String(body.spaceName ?? "").trim();
+    const spaceName = String(body.spaceName ?? "").replace(/[\r\n]+/g, " ").trim();
+    const contactName = String(body.contactName ?? "").replace(/[\r\n]+/g, " ").trim();
+    const spaceId =
+      typeof body.spaceId === "string" || typeof body.spaceId === "number"
+        ? String(body.spaceId).trim()
+        : "";
 
     if (!to || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(to)) {
       return NextResponse.json({ error: "Email inválido." }, { status: 400 });
     }
+    if (!spaceName || spaceName.length > 120) {
+      return NextResponse.json({ error: "Nombre de sala inválido." }, { status: 400 });
+    }
+    if (!/^[a-zA-Z0-9_-]{1,128}$/.test(spaceId)) {
+      return NextResponse.json({ error: "Identificador de sala inválido." }, { status: 400 });
+    }
+
+    const spaceUrl = new URL(`/ensaya/salas/${encodeURIComponent(spaceId)}`, request.url).toString();
+    const safeSpaceName = escapeHtml(spaceName);
+    const safeContactName = escapeHtml(contactName);
 
     const smtpHost = process.env.SMTP_HOST;
     const smtpPort = Number(process.env.SMTP_PORT ?? 587);
@@ -37,13 +61,13 @@ export async function POST(request: Request) {
     await transporter.sendMail({
       from: fromAddress,
       to,
-      subject: `Tu espacio ${spaceName || "publicado"} ya fue aprobado`,
+      subject: `¡${spaceName} ya está publicada en Ensaya!`,
       html: `
         <div style="font-family: Arial, sans-serif; line-height: 1.6; color: #111;">
-          <h2 style="margin-bottom: 12px;">¡Tu espacio ya fue aprobado!</h2>
-          <p>Hola,</p>
-          <p>Tu solicitud para <strong>${spaceName || "tu espacio"}</strong> fue aprobada y ya quedó disponible en la sección de salas.</p>
-          <p>Podés entrar a la plataforma para revisar cómo queda publicado.</p>
+          <h2 style="margin-bottom: 12px;">¡Bienvenido${contactName ? `, ${safeContactName}` : ""}!</h2>
+          <p>Tu sala <strong>${safeSpaceName}</strong> fue aprobada y ya está publicada en Ensaya.</p>
+          <p><a href="${escapeHtml(spaceUrl)}">Ver mi sala publicada</a></p>
+          <p>Gracias por sumar tu espacio a Danza Lab.</p>
           <p>Saludos,<br />Danza Lab</p>
         </div>
       `,

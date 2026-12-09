@@ -321,11 +321,19 @@ export default function AdminPage() {
       activa: true,
     };
 
-    const { error: insertError } = await supabase.from("salas").insert([spacePayload]);
+    const { data: publishedSpace, error: insertError } = await supabase
+      .from("salas")
+      .insert([spacePayload])
+      .select("id")
+      .single();
     if (insertError) {
       const errorMessage = formatSupabaseError(insertError);
       console.error("No se pudo insertar la sala:", JSON.stringify(insertError, Object.getOwnPropertyNames(insertError)));
       setError(`No se pudo publicar la sala: ${errorMessage}`);
+      return;
+    }
+    if (!publishedSpace) {
+      setError("La sala se creó, pero no pudimos recuperar su enlace público.");
       return;
     }
 
@@ -350,6 +358,8 @@ export default function AdminPage() {
           body: JSON.stringify({
             to: emailToSend,
             spaceName: requestData.nombre_espacio,
+            contactName: requestData.contacto,
+            spaceId: publishedSpace.id,
           }),
         });
 
