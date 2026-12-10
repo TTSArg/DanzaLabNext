@@ -61,11 +61,11 @@ export async function POST(request: Request) {
     await transporter.sendMail({
       from: fromAddress,
       to,
-      subject: `¡${spaceName} ya está publicada en Ensaya!`,
+      subject: `¡${spaceName} ya está publicada en AppEnsaya!`,
       html: `
         <div style="font-family: Arial, sans-serif; line-height: 1.6; color: #111;">
           <h2 style="margin-bottom: 12px;">¡Bienvenido${contactName ? `, ${safeContactName}` : ""}!</h2>
-          <p>Tu sala <strong>${safeSpaceName}</strong> fue aprobada y ya está publicada en Ensaya.</p>
+          <p>Tu sala <strong>${safeSpaceName}</strong> fue aprobada y ya está publicada en AppEnsaya.</p>
           <p><a href="${escapeHtml(spaceUrl)}">Ver mi sala publicada</a></p>
           <p>Gracias por sumar tu espacio a Danza Lab.</p>
           <p>Saludos,<br />Danza Lab</p>
