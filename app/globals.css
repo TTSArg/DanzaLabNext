@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-:root { --bg: #121212; --gold: #ad6d2f; --fire: #ff8c42; --green: #2d3a30; --text: #f4f4f4; --muted: #888; }
+:root { --bg: #121212; --gold: #ad6d2f; --fire: #ff8c42; --green: #2d3a30; --text: #f4f4f4; --muted: #888; --font-inter: "Inter"; --font-montserrat: "Montserrat"; --font-playfair-display: "Playfair Display"; }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font-geist-sans), sans-serif; font-weight: 300; line-height: 1.7; }
