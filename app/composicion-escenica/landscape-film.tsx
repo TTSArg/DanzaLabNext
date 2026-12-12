@@ -14,7 +14,12 @@ function getEmbedUrl(source: string) {
 
   const host = url.hostname.toLowerCase().replace(/^www\./, "");
 
-  if (host === "youtu.be" || host === "youtube.com" || host === "youtube-nocookie.com") {
+  if (
+    host === "youtu.be" ||
+    host === "youtube.com" ||
+    host === "m.youtube.com" ||
+    host === "youtube-nocookie.com"
+  ) {
     const videoId =
       host === "youtu.be"
         ? url.pathname.split("/").filter(Boolean)[0]

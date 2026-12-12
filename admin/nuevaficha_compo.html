@@ -1,0 +1,862 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Nueva ficha · Composición Escénica</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Montserrat:wght@700;800&family=Playfair+Display:ital,wght@1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #121212;
+      --panel: #2D3A30;
+      --text: #F4F4F4;
+      --muted: #888888;
+      --orange: #FF8C42;
+      --copper: #AD6D2F;
+      --border: rgba(255,140,66,0.12);
+      font-family: Inter, sans-serif;
+      font-weight: 300;
+      line-height: 1.8;
+      color: var(--text);
+      background: var(--bg);
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    button, input, textarea, select { font: inherit; }
+    button { cursor: pointer; }
+    .shell { max-width: 1540px; margin: auto; padding: 2rem; }
+    header { margin-bottom: 1.5rem; }
+    h1, h2, h3, legend { font-family: Montserrat, sans-serif; }
+    h1 { margin: 0; color: var(--orange); font-size: clamp(1.3rem, 3vw, 2rem); font-weight: 800; letter-spacing: 3px; text-transform: uppercase; }
+    header p { margin: .35rem 0 0; color: var(--muted); }
+    .layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(340px, .85fr); gap: 1.25rem; align-items: start; }
+    .panel, fieldset { min-width: 0; padding: 1.8rem; background: var(--panel); border: 1px solid var(--border); border-radius: 4px; }
+    fieldset { margin: 0 0 1rem; }
+    legend { padding: 0 .45rem; color: var(--orange); font-size: .75rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; }
+    .field { margin-bottom: 1rem; }
+    .field:last-child { margin-bottom: 0; }
+    label, .field-label { display: block; margin-bottom: .35rem; color: var(--text); font-size: .88rem; font-weight: 400; }
+    input[type="text"], input[type="url"], input[type="number"], textarea, select {
+      display: block; width: 100%; min-width: 0; padding: .7rem .75rem;
+      color: var(--text); background: #171b18; border: 1px solid rgba(244,244,244,.18); border-radius: 3px;
+      transition: border-color .25s ease, box-shadow .25s ease;
+    }
+    textarea { min-height: 112px; resize: vertical; }
+    input:focus-visible, textarea:focus-visible, select:focus-visible, button:focus-visible, summary:focus-visible, a:focus-visible {
+      outline: 2px solid var(--orange); outline-offset: 3px;
+    }
+    input:focus, textarea:focus, select:focus { border-color: var(--orange); }
+    .hint, .counter, .muted { color: var(--muted); font-size: .78rem; }
+    .hint { margin: .35rem 0 0; }
+    .counter { display: flex; justify-content: space-between; gap: .75rem; margin-top: .2rem; }
+    .warning { color: #ffd58a; }
+    .notices { display: grid; gap: .45rem; margin: .8rem 0; }
+    .notice { margin: 0; padding: .5rem .7rem; border-left: 2px solid #e8b44c; background: rgba(232,180,76,.1); color: #ffe3a3; font-size: .82rem; }
+    .person, .thanks-row { margin: .7rem 0; padding: 1rem; border: 1px solid rgba(244,244,244,.12); border-radius: 3px; }
+    .person-head { display: flex; align-items: center; justify-content: space-between; gap: .8rem; margin-bottom: .65rem; }
+    .person-head h3 { margin: 0; color: var(--orange); font-size: .72rem; letter-spacing: 2px; text-transform: uppercase; }
+    .roles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .45rem .8rem; margin: .8rem 0 0; }
+    .roles label, .check-label { display: flex; align-items: flex-start; gap: .5rem; margin: 0; color: var(--text); font-size: .82rem; }
+    input[type="checkbox"] { width: 1rem; height: 1rem; flex: 0 0 auto; margin: .22rem 0 0; accent-color: var(--orange); }
+    .inline-fields { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; }
+    .data-fields { display: grid; grid-template-columns: 1.2fr .8fr .9fr 1.2fr; gap: .7rem; }
+    .button-row { display: flex; flex-wrap: wrap; gap: .65rem; }
+    .button-row button, .primary, .secondary {
+      min-height: 42px; padding: .65rem .9rem; border: 1px solid rgba(255,140,66,.35); border-radius: 3px;
+      color: var(--text); background: transparent; transition: box-shadow .3s ease, transform .25s ease, border-color .25s ease;
+    }
+    .button-row button:hover, .secondary:hover { border-color: var(--orange); }
+    .primary { background: linear-gradient(110deg, #AD6D2F, #7a3d12); border: 0; font-family: Montserrat, sans-serif; font-size: .72rem; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; }
+    .primary:hover { box-shadow: 0 0 24px rgba(255,140,66,.25); transform: translateY(-1px); }
+    .secondary { color: var(--orange); }
+    .danger { color: #ffd0c9 !important; border-color: rgba(255,120,100,.32) !important; }
+    .actions { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: 1.2rem; }
+    .status { min-height: 1.5rem; margin: .8rem 0 0; color: var(--muted); font-size: .82rem; }
+    .preview-panel { position: sticky; top: 1rem; }
+    .preview-panel > h2 { margin: 0 0 1rem; color: var(--orange); font-size: .8rem; letter-spacing: 3px; text-transform: uppercase; }
+    .preview { padding: 1.8rem; background: var(--panel); border: 1px solid var(--border); border-radius: 4px; }
+    .preview h2 { margin: 0; color: var(--text); font-family: Montserrat, sans-serif; font-size: clamp(1.2rem, 2.7vw, 1.8rem); font-weight: 800; letter-spacing: 3px; line-height: 1.25; text-transform: uppercase; overflow-wrap: anywhere; }
+    .divider { width: 44px; height: 2px; margin: .8rem 0 1rem; background: linear-gradient(90deg, var(--orange), var(--copper)); }
+    .preview-question { margin: 0 0 1rem; color: var(--orange); font-family: "Playfair Display", serif; font-size: 1.12rem; font-style: italic; line-height: 1.6; }
+    .preview p { margin: 0 0 .9rem; color: var(--text); font-size: .9rem; line-height: 1.8; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .preview-video { position: relative; margin: .5rem 0 1rem; aspect-ratio: 16 / 9; background: #121212; }
+    .preview-video iframe, .preview-video video { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    .preview-credits { margin-top: 1.2rem; }
+    .credit-line { margin: 0 0 .75rem !important; }
+    .credit-label { display: inline; margin-right: .35rem; color: var(--orange); font-family: Montserrat, sans-serif; font-size: .64rem; font-weight: 700; letter-spacing: 4px; text-transform: uppercase; }
+    .credit-name a, .preview-thanks a { color: var(--text); text-decoration-color: rgba(255,140,66,.55); text-underline-offset: 2px; }
+    .preview-thanks, .preview-data { margin-top: 1rem !important; color: var(--muted) !important; font-size: .8rem !important; }
+    .preview-data { margin-top: .6rem !important; }
+    dialog { width: min(680px, calc(100% - 2rem)); max-height: 90vh; padding: 1.3rem; background: var(--panel); border: 1px solid var(--border); border-radius: 4px; color: var(--text); }
+    dialog::backdrop { background: rgba(0,0,0,.75); }
+    dialog h2 { margin: 0 0 .8rem; color: var(--orange); font-size: .9rem; letter-spacing: 2px; }
+    dialog textarea { min-height: 240px; }
+    @media (max-width: 900px) { .layout { grid-template-columns: 1fr; } .preview-panel { position: static; } }
+    @media (max-width: 560px) {
+      .shell { padding: 1rem; }
+      .panel, fieldset, .preview { padding: 1rem; }
+      .roles, .inline-fields { grid-template-columns: 1fr; }
+      .data-fields { grid-template-columns: 1fr 1fr; }
+      .actions button { flex: 1 1 45%; }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <h1>Nueva ficha · Composición Escénica</h1>
+      <p>Completá la ficha para obtener una vista previa, HTML o JSON. El borrador se guarda en este navegador.</p>
+      <p class="hint">Para publicar una ficha en el sitio, copiá el JSON y pegá el objeto dentro de <code>technicalSheets</code> en <code>app/composicion-escenica/page.tsx</code>; después guardá y desplegá los cambios. El HTML es una copia renderizada de la ficha.</p>
+    </header>
+    <div class="layout">
+      <form class="panel" id="ficha-form" novalidate>
+        <fieldset>
+          <legend>1 · Título</legend>
+          <div class="field">
+            <label for="titulo">Título</label>
+            <input id="titulo" name="titulo" type="text" autocomplete="off">
+            <p class="hint">Se publica en mayúsculas.</p>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>2 · Pregunta de la obra</legend>
+          <div class="field">
+            <label for="pregunta">Pregunta corta y abierta</label>
+            <input id="pregunta" name="pregunta" type="text" autocomplete="off">
+            <div class="counter"><span>Se agregan los signos ¿ ? si faltan.</span><span id="question-count">0 palabras</span></div>
+            <p class="hint warning" id="question-warning" hidden>La pregunta supera las 12 palabras; podés acortarla si lo necesitás.</p>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>3 · Texto</legend>
+          <div class="field">
+            <label for="parrafo-0">Párrafo 1 · Qué es y qué explora</label>
+            <textarea id="parrafo-0" name="parrafo-0"></textarea>
+            <p class="hint">Este párrafo debe funcionar solo: ¿se entiende de qué trata la pieza si se corta acá?</p>
+            <div class="counter"><span></span><span id="paragraph-count-0">0 palabras</span></div>
+          </div>
+          <div class="field">
+            <label for="parrafo-1">Párrafo 2 · El lenguaje: qué materia de movimiento se trabaja</label>
+            <textarea id="parrafo-1" name="parrafo-1"></textarea>
+            <div class="counter"><span></span><span id="paragraph-count-1">0 palabras</span></div>
+          </div>
+          <div class="field">
+            <label for="parrafo-2">Párrafo 3 · La transformación: hacia dónde evoluciona</label>
+            <textarea id="parrafo-2" name="parrafo-2"></textarea>
+            <div class="counter"><span></span><span id="paragraph-count-2">0 palabras</span></div>
+          </div>
+          <p class="counter"><span>Total del texto</span><strong id="total-count">0 palabras</strong></p>
+          <p class="hint warning" id="text-warning" hidden>El texto supera aproximadamente las 150 palabras; podés revisarlo.</p>
+        </fieldset>
+        <fieldset>
+          <legend>4 · Video</legend>
+          <div class="field">
+            <label for="video-url">URL del video</label>
+            <input id="video-url" name="video-url" type="url" inputmode="url" placeholder="https://…">
+            <p class="hint" id="video-platform">Plataforma: sin definir</p>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>5 · Créditos · Personas</legend>
+          <p class="hint">Cargá a cada persona una sola vez y seleccioná todos sus roles. Instagram acepta @usuario, usuario o una URL.</p>
+          <div id="people"></div>
+          <button class="secondary" id="add-person" type="button">Agregar persona</button>
+          <div class="notices" id="credit-validation" aria-live="polite"></div>
+        </fieldset>
+        <fieldset>
+          <legend>6 · Agradecimientos</legend>
+          <div id="thanks-list"></div>
+          <button class="secondary" id="add-thanks" type="button">Agregar usuario</button>
+          <div class="field" style="margin-top:1rem">
+            <label for="thanks-motive">Motivo (opcional)</label>
+            <input id="thanks-motive" name="thanks-motive" type="text" placeholder="por acompañar el proceso">
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>7 · Datos de la pieza</legend>
+          <div class="data-fields">
+            <div class="field">
+              <label for="mes">Mes</label>
+              <select id="mes" name="mes">
+                <option value="">Elegir</option>
+                <option>Enero</option><option>Febrero</option><option>Marzo</option><option>Abril</option>
+                <option>Mayo</option><option>Junio</option><option>Julio</option><option>Agosto</option>
+                <option>Septiembre</option><option>Octubre</option><option>Noviembre</option><option>Diciembre</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="anio">Año</label>
+              <input id="anio" name="anio" type="number" min="1900" max="2200" inputmode="numeric">
+            </div>
+            <div class="field">
+              <label for="duracion">Duración</label>
+              <input id="duracion" name="duracion" type="text" inputmode="numeric" placeholder="mm:ss" pattern="^\d{1,3}:[0-5]\d$">
+            </div>
+            <div class="field">
+              <label for="lugar">Lugar de registro</label>
+              <input id="lugar" name="lugar" type="text">
+            </div>
+          </div>
+        </fieldset>
+        <div class="notices" id="style-warnings" aria-live="polite"></div>
+        <div class="actions">
+          <button class="primary" type="button" id="copy-json">Copiar JSON</button>
+          <button class="primary" type="button" id="copy-html">Copiar HTML</button>
+          <button class="secondary" type="button" id="download-json">Descargar .json</button>
+          <button class="secondary" type="button" id="open-load">Cargar ficha existente</button>
+          <button class="secondary danger" type="button" id="clear-form">Limpiar formulario</button>
+        </div>
+        <p class="status" id="status" role="status" aria-live="polite"></p>
+      </form>
+      <aside class="panel preview-panel" aria-label="Vista previa en vivo">
+        <h2>Vista previa de la ficha desplegada</h2>
+        <div class="preview" id="preview">
+          <h2 id="preview-title">Título de la obra</h2>
+          <div class="divider"></div>
+          <p class="preview-question" id="preview-question"></p>
+          <div id="preview-video"></div>
+          <div id="preview-paragraphs"></div>
+          <div class="preview-credits" id="preview-credits"></div>
+          <p class="preview-thanks" id="preview-thanks"></p>
+          <p class="preview-data" id="preview-data"></p>
+        </div>
+      </aside>
+    </div>
+  </main>
+  <dialog id="load-dialog" aria-labelledby="load-title">
+    <h2 id="load-title">Cargar ficha existente</h2>
+    <div class="field">
+      <label for="json-file">Abrir un archivo .json (opcional)</label>
+      <input id="json-file" type="file" accept=".json,application/json">
+    </div>
+    <div class="field">
+      <label for="json-input">O pegar el JSON de una ficha</label>
+      <textarea id="json-input" spellcheck="false"></textarea>
+    </div>
+    <div class="button-row">
+      <button class="primary" type="button" id="load-json">Cargar ficha</button>
+      <button class="secondary" type="button" id="close-load">Cancelar</button>
+    </div>
+  </dialog>
+  <script>
+    (() => {
+      "use strict";
+      const STORAGE_KEY = "danzalab.composicion.nueva-ficha.v1";
+      const roles = [
+        "Idea y dirección", "Intérprete", "Asistencia de dirección", "Música / Sonido",
+        "Registro audiovisual", "Edición y montaje", "Color y postproducción",
+        "Iluminación", "Vestuario", "Escenografía y objetos", "Producción"
+      ];
+      const remainderOrder = [
+        "Música / Sonido", "Registro audiovisual", "Edición y montaje",
+        "Color y postproducción", "Iluminación", "Vestuario",
+        "Escenografía y objetos", "Asistencia de dirección", "Producción"
+      ];
+      const form = document.getElementById("ficha-form");
+      const peopleRoot = document.getElementById("people");
+      const thanksRoot = document.getElementById("thanks-list");
+      const status = document.getElementById("status");
+      const dialog = document.getElementById("load-dialog");
+      let state = freshData();
+      let statusTimer;
+
+      function freshData() {
+        return {
+          titulo: "", pregunta: "", parrafos: ["", "", ""],
+          video: { url: "", plataforma: "" }, personas: [],
+          agradecimientos: { usuarios: [], motivo: "" },
+          datos: { mes: "", anio: "", duracion: "", lugar: "" }
+        };
+      }
+
+      function wordCount(value) {
+        const text = value.trim();
+        return text ? text.split(/\s+/u).length : 0;
+      }
+
+      function normalizedQuestion(value) {
+        const text = value.trim().replace(/^¿+\s*/u, "").replace(/\s*\?+$/u, "").trim();
+        return text ? `¿${text}?` : "";
+      }
+
+      function normalizeInstagram(value) {
+        let text = String(value || "").trim();
+        if (!text) return "";
+        if (/^https?:\/\//i.test(text)) {
+          try {
+            const url = new URL(text);
+            if (!/(^|\.)instagram\.com$/i.test(url.hostname)) return null;
+            text = url.pathname.split("/").filter(Boolean)[0] || "";
+          } catch {
+            return null;
+          }
+        } else {
+          text = text.replace(/^@+/, "").replace(/\/+$/, "");
+        }
+        return /^[A-Za-z0-9._]{1,30}$/.test(text) ? text : null;
+      }
+
+      function instagramAnchor(handle, display) {
+        const normalized = normalizeInstagram(handle);
+        if (!normalized) return escapeHtml(display || String(handle || ""));
+        const a = document.createElement("a");
+        a.href = `https://www.instagram.com/${encodeURIComponent(normalized)}/`;
+        a.target = "_blank";
+        a.rel = "noreferrer";
+        a.textContent = display || `@${normalized}`;
+        return a.outerHTML;
+      }
+
+      function escapeHtml(value) {
+        return String(value ?? "").replace(/[&<>"']/g, (char) => ({
+          "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+        })[char]);
+      }
+
+      function detectPlatform(value) {
+        if (!value.trim()) return { name: "", embed: "", kind: "" };
+        try {
+          const url = new URL(value.trim());
+          const host = url.hostname.toLowerCase().replace(/^www\./, "");
+          if (host === "youtu.be" || host === "youtube.com" || host === "m.youtube.com" || host === "youtube-nocookie.com") {
+            const id = host === "youtu.be"
+              ? url.pathname.split("/").filter(Boolean)[0]
+              : url.searchParams.get("v") || url.pathname.match(/^\/(?:embed|shorts|live)\/([^/]+)/)?.[1];
+            return id
+              ? { name: "YouTube", embed: `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?playsinline=1`, kind: "iframe" }
+              : { name: "YouTube (URL sin ID de video)", embed: "", kind: "" };
+          }
+          if (host === "vimeo.com" || host === "player.vimeo.com") {
+            const id = url.pathname.match(/\/(?:video\/)?(\d+)/)?.[1];
+            if (!id) return { name: "Vimeo (URL sin ID de video)", embed: "", kind: "" };
+            const embed = new URL(`https://player.vimeo.com/video/${id}`);
+            if (host === "player.vimeo.com") embed.search = url.search;
+            return { name: "Vimeo", embed: embed.toString(), kind: "iframe" };
+          }
+          if (url.protocol === "http:" || url.protocol === "https:") {
+            return { name: "Otro", embed: url.toString(), kind: "video" };
+          }
+        } catch { /* Invalid or incomplete URL; the field remains editable. */ }
+        return { name: "URL no reconocida", embed: "", kind: "" };
+      }
+
+      function appendText(parent, tag, text, className) {
+        const element = document.createElement(tag);
+        if (className) element.className = className;
+        element.textContent = text;
+        parent.appendChild(element);
+        return element;
+      }
+
+      function collectForm() {
+        state.titulo = document.getElementById("titulo").value;
+        state.pregunta = document.getElementById("pregunta").value;
+        state.parrafos = [0, 1, 2].map((index) => document.getElementById(`parrafo-${index}`).value);
+        state.video.url = document.getElementById("video-url").value.trim();
+        state.personas = Array.from(peopleRoot.querySelectorAll(".person")).map((card) => ({
+          nombre: card.querySelector('[data-field="nombre"]').value,
+          instagram: card.querySelector('[data-field="instagram"]').value,
+          roles: Array.from(card.querySelectorAll('input[type="checkbox"]:checked')).map((input) => input.value)
+        }));
+        state.agradecimientos.usuarios = Array.from(thanksRoot.querySelectorAll('input[data-field="usuario"]')).map((input) => input.value);
+        state.agradecimientos.motivo = document.getElementById("thanks-motive").value;
+        state.datos = {
+          mes: document.getElementById("mes").value,
+          anio: document.getElementById("anio").value,
+          duracion: document.getElementById("duracion").value.trim(),
+          lugar: document.getElementById("lugar").value
+        };
+      }
+
+      function createPerson(person = {}) {
+        const index = peopleRoot.children.length;
+        const card = document.createElement("section");
+        card.className = "person";
+        card.innerHTML = `<div class="person-head"><h3>Persona ${index + 1}</h3><button class="secondary danger" type="button" data-action="remove-person">Quitar persona</button></div>
+          <div class="inline-fields">
+            <div class="field"><label for="persona-${index}-nombre">Nombre</label><input id="persona-${index}-nombre" data-field="nombre" type="text" autocomplete="name"></div>
+            <div class="field"><label for="persona-${index}-instagram">Usuario de Instagram</label><input id="persona-${index}-instagram" data-field="instagram" type="text" placeholder="@usuario o URL"></div>
+          </div>
+          <span class="field-label">Roles</span>
+          <div class="roles">${roles.map((role, roleIndex) => `<label><input id="persona-${index}-rol-${roleIndex}" type="checkbox" value="${escapeHtml(role)}"><span>${escapeHtml(role)}</span></label>`).join("")}</div>`;
+        card.querySelector('[data-field="nombre"]').value = person.nombre || "";
+        card.querySelector('[data-field="instagram"]').value = person.instagram || "";
+        for (const input of card.querySelectorAll('input[type="checkbox"]')) input.checked = (person.roles || []).includes(input.value);
+        peopleRoot.appendChild(card);
+      }
+
+      function createThanks(value = "") {
+        const index = thanksRoot.children.length;
+        const row = document.createElement("div");
+        row.className = "thanks-row";
+        row.innerHTML = `<div class="person-head"><label for="thanks-${index}">Usuario de Instagram</label><button class="secondary danger" type="button" data-action="remove-thanks">Quitar</button></div><input id="thanks-${index}" data-field="usuario" type="text" placeholder="@usuario o URL">`;
+        row.querySelector("input").value = value;
+        thanksRoot.appendChild(row);
+      }
+
+      function renderPeople() {
+        peopleRoot.replaceChildren();
+        for (const person of state.personas) createPerson(person);
+        render();
+      }
+
+      function renderThanks() {
+        thanksRoot.replaceChildren();
+        for (const username of state.agradecimientos.usuarios) createThanks(username);
+        render();
+      }
+
+      function renderCreditLines(data) {
+        const people = data.personas.map((person) => ({
+          nombre: person.nombre.trim(),
+          instagram: normalizeInstagram(person.instagram),
+          roles: person.roles.filter((role) => roles.includes(role))
+        })).filter((person) => person.nombre && person.roles.length);
+        const directors = people.filter((person) => person.roles.includes("Idea y dirección"));
+        const performers = people.filter((person) => person.roles.includes("Intérprete"));
+        const lines = [];
+        if (directors.length) lines.push({ label: "Idea y dirección", people: directors });
+        if (performers.length) lines.push({ label: "Intérpretes", people: performers });
+
+        const directorRoleGroups = new Map();
+        for (const person of directors) {
+          const otherRoles = remainderOrder.filter((role) => person.roles.includes(role));
+          if (!otherRoles.length) continue;
+          const key = otherRoles.join("\u0000");
+          if (!directorRoleGroups.has(key)) directorRoleGroups.set(key, { label: otherRoles.join(" · "), people: [] });
+          directorRoleGroups.get(key).people.push(person);
+        }
+        lines.push(...directorRoleGroups.values());
+
+        const groups = new Map();
+        for (const person of people.filter((item) => !item.roles.includes("Idea y dirección"))) {
+          const assigned = remainderOrder.filter((role) => person.roles.includes(role));
+          if (!assigned.length) continue;
+          const key = assigned.join("\u0000");
+          if (!groups.has(key)) groups.set(key, { label: assigned.join(" · "), people: [], order: remainderOrder.indexOf(assigned[0]) });
+          groups.get(key).people.push(person);
+        }
+        lines.push(...Array.from(groups.values()).sort((a, b) => a.order - b.order));
+        return lines;
+      }
+
+      function appendCreditLines(container, data) {
+        for (const line of renderCreditLines(data)) {
+          const p = appendText(container, "p", "", "credit-line");
+          appendText(p, "span", `${line.label}:`, "credit-label");
+          const names = document.createElement("span");
+          names.className = "credit-name";
+          names.innerHTML = line.people.map((person) => {
+            const link = person.instagram ? instagramAnchor(`@${person.instagram}`, `@${person.instagram}`) : "";
+            return `${escapeHtml(person.nombre)}${link ? ` ${link}` : ""}`;
+          }).join(" · ");
+          p.appendChild(names);
+        }
+      }
+
+      function buildData() {
+        const data = structuredClone(state);
+        data.titulo = data.titulo.trim().toLocaleUpperCase("es-AR");
+        data.pregunta = normalizedQuestion(data.pregunta);
+        data.video.url = data.video.url.trim();
+        data.video.plataforma = detectPlatform(data.video.url).name;
+        data.personas = data.personas.map((person) => ({
+          nombre: person.nombre.trim(),
+          instagram: normalizeInstagram(person.instagram) || "",
+          roles: roles.filter((role) => person.roles.includes(role))
+        })).filter((person) => person.nombre || person.instagram || person.roles.length);
+        data.agradecimientos.usuarios = data.agradecimientos.usuarios
+          .map((username) => normalizeInstagram(username) || "")
+          .filter(Boolean);
+        data.agradecimientos.motivo = data.agradecimientos.motivo.trim();
+        data.datos.mes = data.datos.mes.trim();
+        data.datos.anio = data.datos.anio ? Number(data.datos.anio) : "";
+        data.datos.duracion = data.datos.duracion.trim();
+        data.datos.lugar = data.datos.lugar.trim();
+        return data;
+      }
+
+      function render() {
+        collectForm();
+        const data = buildData();
+        const questionCount = wordCount(state.pregunta);
+        document.getElementById("question-count").textContent = `${questionCount} ${questionCount === 1 ? "palabra" : "palabras"}`;
+        document.getElementById("question-warning").hidden = questionCount <= 12;
+
+        const counts = state.parrafos.map(wordCount);
+        counts.forEach((count, index) => {
+          document.getElementById(`paragraph-count-${index}`).textContent = `${count} ${count === 1 ? "palabra" : "palabras"}`;
+        });
+        const total = counts.reduce((sum, count) => sum + count, 0);
+        document.getElementById("total-count").textContent = `${total} ${total === 1 ? "palabra" : "palabras"}`;
+        document.getElementById("text-warning").hidden = total <= 150;
+
+        document.getElementById("preview-title").textContent = data.titulo || "Título de la obra";
+        const question = document.getElementById("preview-question");
+        question.textContent = data.pregunta;
+        question.hidden = !data.pregunta;
+        const videoRoot = document.getElementById("preview-video");
+        const video = detectPlatform(state.video.url);
+        document.getElementById("video-platform").textContent = `Plataforma: ${video.name || "sin definir"}`;
+        let frame = videoRoot.querySelector(".preview-video");
+        const sourceKey = `${video.kind}|${video.embed}`;
+        if (!video.embed) {
+          if (frame) videoRoot.replaceChildren();
+        } else if (!frame || frame.dataset.source !== sourceKey) {
+          const frame = document.createElement("div");
+          frame.className = "preview-video";
+          frame.dataset.source = sourceKey;
+          if (video.kind === "iframe") {
+            const iframe = document.createElement("iframe");
+            iframe.src = video.embed;
+            iframe.title = `Video de ${data.titulo || "la obra"}`;
+            iframe.allow = "autoplay; picture-in-picture; encrypted-media";
+            iframe.referrerPolicy = "strict-origin-when-cross-origin";
+            iframe.allowFullscreen = true;
+            frame.appendChild(iframe);
+          } else {
+            const player = document.createElement("video");
+            player.controls = true;
+            player.preload = "metadata";
+            player.src = video.embed;
+            frame.appendChild(player);
+          }
+          videoRoot.appendChild(frame);
+        }
+        frame = videoRoot.querySelector(".preview-video");
+        const previewIframe = frame?.querySelector("iframe");
+        if (previewIframe) previewIframe.title = `Video de ${data.titulo || "la obra"}`;
+        const paragraphs = document.getElementById("preview-paragraphs");
+        paragraphs.replaceChildren();
+        for (const text of data.parrafos) if (text.trim()) appendText(paragraphs, "p", text.trim());
+
+        const creditRoot = document.getElementById("preview-credits");
+        creditRoot.replaceChildren();
+        appendCreditLines(creditRoot, data);
+        const acknowledgements = document.getElementById("preview-thanks");
+        acknowledgements.replaceChildren();
+        const validThanks = data.agradecimientos.usuarios;
+        if (validThanks.length && data.agradecimientos.motivo) {
+          const links = validThanks.map((handle) => instagramAnchor(`@${handle}`, `@${handle}`));
+          const names = links.length === 1
+            ? links[0]
+            : `${links.slice(0, -1).join(", ")} y ${links[links.length - 1]}`;
+          acknowledgements.innerHTML = `Agradecimiento especial a ${names}, por ${escapeHtml(data.agradecimientos.motivo)}.`;
+          acknowledgements.hidden = false;
+        } else acknowledgements.hidden = true;
+
+        const detailParts = [data.datos.mes, data.datos.anio, data.datos.duracion, data.datos.lugar].filter(Boolean);
+        const detailText = document.getElementById("preview-data");
+        detailText.textContent = detailParts.length
+          ? `${data.datos.mes && data.datos.anio ? `${data.datos.mes} ${data.datos.anio}` : [data.datos.mes, data.datos.anio].filter(Boolean).join(" ")}${[data.datos.duracion, data.datos.lugar].filter(Boolean).map((part) => ` · ${part}`).join("")}`
+          : "";
+        detailText.hidden = !detailParts.length;
+        renderCreditValidation(data);
+        renderStyleWarnings();
+        saveDraft();
+      }
+
+      function renderCreditValidation(data) {
+        const root = document.getElementById("credit-validation");
+        root.replaceChildren();
+        const validPeople = data.personas.filter((person) => person.nombre);
+        const required = ["Idea y dirección", "Intérprete"];
+        for (const role of required) {
+          if (!validPeople.some((person) => person.roles.includes(role))) {
+            appendText(root, "p", `Falta al menos una persona con el rol «${role}».`, "notice");
+          }
+        }
+        for (const person of validPeople) {
+          if (person.instagram) continue;
+          const raw = state.personas.find((entry) => entry.nombre.trim() === person.nombre)?.instagram || "";
+          if (raw && normalizeInstagram(raw) === null) appendText(root, "p", `Revisá el usuario de Instagram de ${person.nombre}.`, "notice");
+        }
+      }
+
+      function renderStyleWarnings() {
+        const textFields = [
+          state.titulo, state.pregunta, ...state.parrafos,
+          ...state.personas.map((person) => person.nombre),
+          state.agradecimientos.motivo, state.datos.lugar,
+          ...state.personas.map((person) => person.instagram),
+          ...state.agradecimientos.usuarios
+        ].join(" ");
+        const normalized = textFields.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+        const root = document.getElementById("style-warnings");
+        root.replaceChildren();
+        if (/\bhab\w*/u.test(normalized)) appendText(root, "p", "Palabra reservada: 'habitar' se usa solo en Atto y Bitácora", "notice");
+        if (/\bpulsion\w*/u.test(normalized)) appendText(root, "p", "'pulsión' se usa solo en Home y manifiesto", "notice");
+      }
+
+      function saveDraft() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          status.textContent = "Borrador guardado automáticamente en este navegador.";
+          status.className = "status";
+        } catch (error) {
+          console.error("No se pudo guardar el borrador local:", error);
+          status.textContent = "No se pudo guardar el borrador automáticamente. Podés descargar el JSON para conservarlo.";
+          status.className = "status warning";
+        }
+      }
+
+      function validateForExport() {
+        collectForm();
+        const people = state.personas.filter((person) => person.nombre.trim());
+        const missing = ["Idea y dirección", "Intérprete"].filter(
+          (role) => !people.some((person) => person.roles.includes(role))
+        );
+        const invalidInstagram = state.personas.some((person) => person.instagram.trim() && normalizeInstagram(person.instagram) === null)
+          || state.agradecimientos.usuarios.some((username) => username.trim() && normalizeInstagram(username) === null);
+        const duration = state.datos.duracion;
+        if (missing.length) {
+          status.textContent = `Para exportar, asigná al menos: ${missing.join(" y ")}.`;
+          status.className = "status warning";
+          return false;
+        }
+        if (invalidInstagram) {
+          status.textContent = "Revisá los usuarios de Instagram: ingresá un usuario o una URL válida de instagram.com.";
+          status.className = "status warning";
+          return false;
+        }
+        if (duration && !/^\d{1,3}:[0-5]\d$/.test(duration)) {
+          status.textContent = "La duración debe tener el formato mm:ss (por ejemplo, 07:30).";
+          status.className = "status warning";
+          document.getElementById("duracion").focus();
+          return false;
+        }
+        return true;
+      }
+
+      function createHtml(data) {
+        const creditLines = renderCreditLines(data).map((line) => {
+          const names = line.people.map((person) => {
+            const normalized = normalizeInstagram(person.instagram);
+            const instagram = normalized
+              ? ` <a href="https://www.instagram.com/${encodeURIComponent(normalized)}/" target="_blank" rel="noreferrer">@${escapeHtml(normalized)}</a>`
+              : "";
+            return `${escapeHtml(person.nombre)}${instagram}`;
+          }).join(" · ");
+          return `          <p class="landscape-project__credit-line"><strong>${escapeHtml(line.label)}:</strong> ${names}</p>`;
+        }).join("\n");
+        const thanksLinks = data.agradecimientos.usuarios.map((handle) => `<a href="https://www.instagram.com/${encodeURIComponent(handle)}/" target="_blank" rel="noreferrer">@${escapeHtml(handle)}</a>`);
+        const thanksNames = thanksLinks.length < 2
+          ? thanksLinks[0] || ""
+          : `${thanksLinks.slice(0, -1).join(", ")} y ${thanksLinks[thanksLinks.length - 1]}`;
+        const thanks = thanksNames && data.agradecimientos.motivo
+          ? `<p class="landscape-project__thanks">Agradecimiento especial a ${thanksNames}, por ${escapeHtml(data.agradecimientos.motivo)}.</p>`
+          : "";
+        const video = detectPlatform(data.video.url);
+        const videoMarkup = video.embed
+          ? video.kind === "iframe"
+            ? `<div class="landscape-project__video"><iframe src="${escapeHtml(video.embed)}" title="Video de ${escapeHtml(data.titulo)}" allow="autoplay; picture-in-picture; encrypted-media" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>`
+            : `<div class="landscape-project__video"><video controls preload="metadata" src="${escapeHtml(video.embed)}" aria-label="Video de ${escapeHtml(data.titulo)}"></video></div>`
+          : "";
+        const details = [data.datos.mes, data.datos.anio].filter(Boolean).join(" ");
+        const pieceData = [details, data.datos.duracion, data.datos.lugar].filter(Boolean).join(" · ");
+        const dataMarkup = pieceData ? `<p class="landscape-project__data">${escapeHtml(pieceData)}</p>` : "";
+        const paragraphs = data.parrafos.filter((paragraph) => paragraph.trim()).map((paragraph) => `<p>${escapeHtml(paragraph.trim())}</p>`).join("\n");
+        const question = data.pregunta ? `<p class="landscape-project__question">${escapeHtml(data.pregunta)}</p>` : "";
+        return `<details class="landscape-project__details">
+  <summary>Ficha del proyecto</summary>
+  <div class="landscape-project__copy landscape-project__ficha-copy">
+    <h2 class="landscape-project__ficha-title">${escapeHtml(data.titulo)}</h2>
+    <div class="landscape-project__ficha-divider" aria-hidden="true"></div>
+    ${question}
+    ${videoMarkup}
+    ${paragraphs}
+    ${creditLines ? `<div class="landscape-project__credits">\n${creditLines}\n</div>` : ""}
+    ${thanks}
+    ${dataMarkup}
+  </div>
+</details>`;
+      }
+
+      function exportData() {
+        const data = buildData();
+        if (data.datos.duracion && !/^\d{1,3}:[0-5]\d$/.test(data.datos.duracion)) return null;
+        return data;
+      }
+
+      async function copyText(text, label) {
+        try {
+          await navigator.clipboard.writeText(text);
+          status.textContent = `${label} copiado.`;
+          status.className = "status";
+        } catch (error) {
+          console.error(`No se pudo copiar ${label}:`, error);
+          status.textContent = `No se pudo copiar ${label}. Revisá los permisos del navegador o descargá el JSON.`;
+          status.className = "status warning";
+        }
+      }
+
+      function loadData(value) {
+        if (!value || typeof value !== "object" || Array.isArray(value)) throw new Error("El JSON tiene que ser un objeto de ficha.");
+        const imported = freshData();
+        imported.titulo = typeof value.titulo === "string" ? value.titulo : "";
+        imported.pregunta = typeof value.pregunta === "string" ? value.pregunta : "";
+        imported.parrafos = Array.isArray(value.parrafos)
+          ? [0, 1, 2].map((index) => typeof value.parrafos[index] === "string" ? value.parrafos[index] : "")
+          : imported.parrafos;
+        if (typeof value.video === "string") imported.video.url = value.video;
+        else if (value.video && typeof value.video === "object") imported.video.url = typeof value.video.url === "string" ? value.video.url : "";
+        if (Array.isArray(value.personas)) {
+          imported.personas = value.personas.map((person) => ({
+            nombre: typeof person?.nombre === "string" ? person.nombre : "",
+            instagram: typeof person?.instagram === "string" ? person.instagram : "",
+            roles: Array.isArray(person?.roles) ? person.roles.filter((role) => roles.includes(role)) : []
+          }));
+        }
+        if (value.agradecimientos && typeof value.agradecimientos === "object") {
+          imported.agradecimientos.usuarios = Array.isArray(value.agradecimientos.usuarios)
+            ? value.agradecimientos.usuarios.filter((user) => typeof user === "string")
+            : [];
+          imported.agradecimientos.motivo = typeof value.agradecimientos.motivo === "string" ? value.agradecimientos.motivo : "";
+        }
+        if (value.datos && typeof value.datos === "object") {
+          imported.datos.mes = typeof value.datos.mes === "string" ? value.datos.mes : "";
+          imported.datos.anio = value.datos.anio ? String(value.datos.anio) : "";
+          imported.datos.duracion = typeof value.datos.duracion === "string" ? value.datos.duracion : "";
+          imported.datos.lugar = typeof value.datos.lugar === "string" ? value.datos.lugar : "";
+        }
+        state = imported;
+        applyState();
+      }
+
+      function applyState() {
+        document.getElementById("titulo").value = state.titulo;
+        document.getElementById("pregunta").value = state.pregunta;
+        state.parrafos.forEach((text, index) => { document.getElementById(`parrafo-${index}`).value = text; });
+        document.getElementById("video-url").value = state.video.url;
+        document.getElementById("thanks-motive").value = state.agradecimientos.motivo;
+        document.getElementById("mes").value = state.datos.mes;
+        document.getElementById("anio").value = state.datos.anio;
+        document.getElementById("duracion").value = state.datos.duracion;
+        document.getElementById("lugar").value = state.datos.lugar;
+        peopleRoot.replaceChildren();
+        state.personas.forEach(createPerson);
+        thanksRoot.replaceChildren();
+        state.agradecimientos.usuarios.forEach(createThanks);
+        render();
+      }
+
+      function debounceStatus(message) {
+        status.textContent = message;
+        clearTimeout(statusTimer);
+        statusTimer = setTimeout(() => { if (!status.textContent) status.textContent = ""; }, 3000);
+      }
+
+      form.addEventListener("input", render);
+      form.addEventListener("change", render);
+      document.getElementById("add-person").addEventListener("click", () => {
+        collectForm();
+        state.personas.push({ nombre: "", instagram: "", roles: [] });
+        renderPeople();
+        peopleRoot.lastElementChild?.querySelector("input")?.focus();
+      });
+      peopleRoot.addEventListener("click", (event) => {
+        const button = event.target.closest('[data-action="remove-person"]');
+        if (!button) return;
+        const index = Array.from(peopleRoot.children).indexOf(button.closest(".person"));
+        collectForm();
+        state.personas.splice(index, 1);
+        renderPeople();
+      });
+      document.getElementById("add-thanks").addEventListener("click", () => {
+        collectForm();
+        state.agradecimientos.usuarios.push("");
+        renderThanks();
+        thanksRoot.lastElementChild?.querySelector("input")?.focus();
+      });
+      thanksRoot.addEventListener("click", (event) => {
+        const button = event.target.closest('[data-action="remove-thanks"]');
+        if (!button) return;
+        const index = Array.from(thanksRoot.children).indexOf(button.closest(".thanks-row"));
+        collectForm();
+        state.agradecimientos.usuarios.splice(index, 1);
+        renderThanks();
+      });
+      document.getElementById("copy-json").addEventListener("click", () => {
+        if (!validateForExport()) return;
+        copyText(JSON.stringify(exportData(), null, 2), "El JSON");
+      });
+      document.getElementById("copy-html").addEventListener("click", () => {
+        if (!validateForExport()) return;
+        copyText(createHtml(exportData()), "El HTML");
+      });
+      document.getElementById("download-json").addEventListener("click", () => {
+        if (!validateForExport()) return;
+        const data = exportData();
+        const blob = new Blob([`${JSON.stringify(data, null, 2)}\n`], { type: "application/json;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        const slug = data.titulo.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "ficha";
+        link.href = url;
+        link.download = `${slug}.json`;
+        link.click();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        status.textContent = "JSON descargado.";
+      });
+      document.getElementById("open-load").addEventListener("click", () => dialog.showModal());
+      document.getElementById("close-load").addEventListener("click", () => dialog.close());
+      document.getElementById("json-file").addEventListener("change", async (event) => {
+        const file = event.target.files?.[0];
+        if (!file) return;
+        try {
+          document.getElementById("json-input").value = await file.text();
+          debounceStatus(`Archivo ${file.name} listo para cargar.`);
+        } catch (error) {
+          console.error("No se pudo leer el archivo JSON:", error);
+          status.textContent = "No se pudo leer el archivo JSON.";
+          status.className = "status warning";
+        }
+      });
+      document.getElementById("load-json").addEventListener("click", () => {
+        try {
+          loadData(JSON.parse(document.getElementById("json-input").value));
+          dialog.close();
+          document.getElementById("json-input").value = "";
+          status.textContent = "Ficha cargada. El borrador local se actualizó.";
+        } catch (error) {
+          console.error("No se pudo cargar la ficha:", error);
+          status.textContent = `No se pudo cargar la ficha: ${error.message}`;
+          status.className = "status warning";
+        }
+      });
+      document.getElementById("clear-form").addEventListener("click", () => {
+        if (!window.confirm("¿Querés borrar la ficha actual y el borrador guardado en este navegador?")) return;
+        state = freshData();
+        applyState();
+        try {
+          localStorage.removeItem(STORAGE_KEY);
+        } catch (error) {
+          console.error("No se pudo borrar el borrador local:", error);
+          status.textContent = "El formulario está limpio, pero no se pudo borrar el borrador guardado en este navegador.";
+          status.className = "status warning";
+          return;
+        }
+        status.textContent = "Formulario limpio.";
+      });
+
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) loadData(JSON.parse(saved));
+        else {
+          state.personas = [{ nombre: "", instagram: "", roles: [] }];
+          applyState();
+        }
+      } catch (error) {
+        console.error("No se pudo recuperar el borrador local:", error);
+        state.personas = [{ nombre: "", instagram: "", roles: [] }];
+        applyState();
+        status.textContent = "No se pudo recuperar el borrador guardado. Podés continuar y descargar el JSON.";
+        status.className = "status warning";
+      }
+    })();
+  </script>
+</body>
+</html>
